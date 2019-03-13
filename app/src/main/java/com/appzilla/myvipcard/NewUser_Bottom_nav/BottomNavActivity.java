@@ -3,6 +3,7 @@ package com.appzilla.myvipcard.NewUser_Bottom_nav;
 import android.support.annotation.NonNull;
 import android.support.design.widget.BottomNavigationView;
 import android.support.v4.app.Fragment;
+import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentTransaction;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -10,14 +11,50 @@ import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 import android.widget.Toast;
 
-import com.appzilla.myvipcard.NewUser_Bottom_nav.MyCardFragment.MyCardFragment;
-import com.appzilla.myvipcard.NewUser_Bottom_nav.QR_code.QrCodeFragment;
+import com.appzilla.myvipcard.Corporate.CorporateProfile.CorporateProfileFragment;
+import com.appzilla.myvipcard.Corporate.User.UserFragment;
+import com.appzilla.myvipcard.NewUser_Bottom_nav.Location.Locationfragment;
 import com.appzilla.myvipcard.R;
 
 public class BottomNavActivity extends AppCompatActivity {
-    private Fragment fragment;
     private Toolbar toolbar;
+    private Fragment fragment;
+    private BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItem
+            = new BottomNavigationView.OnNavigationItemSelectedListener() {
 
+        @Override
+        public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+            switch (item.getItemId()) {
+
+                case R.id.bottom_navigation_myCard:
+                    Toast.makeText(BottomNavActivity.this, "My Card", Toast.LENGTH_SHORT).show();
+
+//                    FragmentManager fm=getSupportFragmentManager();
+//                    FragmentTransaction ft=fm.beginTransaction();
+//                    ft.replace(R.id.fragment_container,new UserFragment());
+//                    ft.commit();
+                    break;
+
+                case R.id.bottom_nav_location:
+
+                    FragmentManager fm2=getSupportFragmentManager();
+                    FragmentTransaction ft2=fm2.beginTransaction();
+                    ft2.replace(R.id.fragment_container,new Locationfragment());
+                    ft2.commit();
+                    break;
+
+                case R.id.bottom_nav_corporate_profile:
+
+                    FragmentManager fm3=getSupportFragmentManager();
+                    FragmentTransaction ft3=fm3.beginTransaction();
+                    ft3.replace(R.id.fragment_container,new CorporateProfileFragment());
+                    ft3.commit();
+                    break;
+
+            }
+            return false;
+        }
+    };
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,52 +65,24 @@ public class BottomNavActivity extends AppCompatActivity {
 //        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("My Card");
 
+        BottomNavigationView navigation =  findViewById(R.id.bottom_navigation_myCard);
+        navigation.setOnNavigationItemSelectedListener(mOnNavigationItem);
 
-        BottomNavigationView.OnNavigationItemReselectedListener monNavigationItemReselectedListener=new BottomNavigationView.OnNavigationItemReselectedListener() {
-            @Override
-            public void onNavigationItemReselected(@NonNull MenuItem item) {
+        FragmentManager fm=getSupportFragmentManager();
+        FragmentTransaction ft=fm.beginTransaction();
+        ft.add(R.id.fragment_container,new UserFragment());
+        ft.commit();
 
-//                switch (item.getItemId()) {
-//                    case R.id.bottom_nav_card:
-////                    getSupportActionBar().setTitle("Chocolates");
-//                        fragment = new MyCardFragment();
-//                        loadFragment(fragment);
-////                    Toast.makeText(BottomNavMainActivity.this, "Chocolates", Toast.LENGTH_SHORT).show();
-//                        return true;
-//
-//                    case R.id.bottom_nav_location:
-////                    getSupportActionBar().setTitle("Cake");
-//                        Toast.makeText(BottomNavActivity.this, "Location", Toast.LENGTH_SHORT).show();
-//                        return true;
-//
-//                    case R.id.bottom_nav_tracker:
-////                    getSupportActionBar().setTitle("Soap");
-//                        Toast.makeText(BottomNavActivity.this, "Tracker", Toast.LENGTH_SHORT).show();
-////                    Toast.makeText(BottomNavMainActivity.this, "soap", Toast.LENGTH_SHORT).show();
-//                        return true;
-//                }
-//                return false;
-
-        }
-        };
-
-
-
-
-
-
-        fragment = new MyCardFragment();
-        loadFragment(fragment);
 
     }
 
 
-    private void loadFragment(Fragment fragment) {
-        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        transaction.replace(R.id.fragment_container, fragment);
-        transaction.disallowAddToBackStack();
-        transaction.commit();
-    }
+//    private void loadFragment(Fragment fragment) {
+//        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+//        transaction.replace(R.id.fragment_container, fragment);
+//        transaction.disallowAddToBackStack();
+//        transaction.commit();
+//    }
 
 }
 

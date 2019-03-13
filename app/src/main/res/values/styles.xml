@@ -10,8 +10,8 @@
 
 
     <style name="MyStyle" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimary</item>
+        <item name="colorPrimary">@color/appColor</item>
+        <item name="colorPrimaryDark">@color/appColorDark</item>
         <item name="colorAccent">@color/md_white_1000</item>
         <item name="android:textColor">@color/md_white_1000</item>
         <item name="android:itemBackground">@color/appColor</item>
@@ -19,13 +19,18 @@
     </style>
 
 
-    <style name="BottomNavigation">
+    <style name="BottomNav_Corporate">
         <item name="android:background">@color/appColor</item>
         <item name="itemBackground">@color/appColor</item>
         <item name="itemIconTint">@color/md_white_1000</item>
         <item name="itemTextColor">@color/md_white_1000</item>
-        <item name="paddingStart">@dimen/bottom_navigation_padding</item>
-        <item name="paddingEnd">@dimen/bottom_navigation_padding</item>
+    </style>
+
+    <style name="BottomNav_MyCard">
+        <item name="android:background">@color/appColor</item>
+        <item name="itemBackground">@color/md_white_1000</item>
+        <item name="itemIconTint">@color/appColor</item>
+        <item name="itemTextColor">@color/appColor</item>
     </style>
 
 </resources>

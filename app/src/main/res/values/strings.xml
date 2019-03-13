@@ -58,4 +58,12 @@
     <string name="subcription_perMonth">£39.90 per month</string>
     <string name="subcription_note">Both packages include access to our corporate - only discount, Which are a set of discounts aimed at providing cost saving for business customers.</string>
     <string name="Quantity">Quantity</string>
+    <string name="Track_Purchase">Track Purchase</string>
+    <string name="Search">Search...</string>
+    <string name="change_Password">Change Password</string>
+    <string name="retype_Password">Retype Password</string>
+    <string name="save">Save</string>
+    <string name="Postcode">Postcode</string>
+    <string name="Card_no">Card number</string>
+    <string name="expire_date">Expiry Date</string>
 </resources>

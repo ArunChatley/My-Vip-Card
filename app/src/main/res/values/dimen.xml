@@ -3,4 +3,10 @@
     <dimen name="design_bottom_navigation_text_size" tools:override="true">20sp</dimen>
     <dimen name="design_bottom_navigation_active_text_size" tools:override="true">20sp</dimen>
     <dimen name="bottom_navigation_padding" tools:override="true">8dp</dimen>
+
+    <dimen name="app_text_size">20sp</dimen>
+    <dimen name="radio_text_size">15sp</dimen>
+    <dimen name="app_ed_height">40dp</dimen>
+    <dimen name="heading_text">25sp</dimen>
+    <dimen name="app_text_note">16sp</dimen>
 </resources>

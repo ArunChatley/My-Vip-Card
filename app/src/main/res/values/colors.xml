@@ -6,7 +6,9 @@
 
     <color name="transparent">#80FFFFFF</color>
 
-    <color name="appColor">#00695C</color>
+    <color name="appColor">#008080</color>
+    <color name="appColorDark">#008B8B</color>
+    <!--<color name="appColor">#00695C</color>-->
 
     <color name="md_red_50">#FFEBEE</color>
     <color name="md_red_100">#FFCDD2</color>

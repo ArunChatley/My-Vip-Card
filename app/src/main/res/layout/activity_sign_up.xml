@@ -38,7 +38,7 @@
         <EditText
             android:id="@+id/editText_name"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:background="@drawable/edittext_background"
             android:hint="@string/Name"
             android:textColorHint="@color/md_white_1000"
@@ -60,7 +60,7 @@
         <EditText
             android:id="@+id/editText_email"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:background="@drawable/edittext_background"
             android:hint="@string/email"
             android:textColorHint="@color/md_white_1000"
@@ -81,7 +81,7 @@
         <EditText
             android:id="@+id/editText_password"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:background="@drawable/edittext_background"
             android:hint="@string/Password"
             android:textColorHint="@color/md_white_1000"
@@ -102,7 +102,7 @@
         <EditText
             android:id="@+id/editText_confirmPassword"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:background="@drawable/edittext_background"
             android:hint="@string/confirm_password"
             android:textColorHint="@color/md_white_1000"
@@ -136,11 +136,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/radio_terms"
+                android:textSize="@dimen/radio_text_size"
                 android:textColor="@color/md_white_1000"/>
             <RadioButton android:id="@+id/radio_privacy_policy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/md_white_1000"
+                android:textSize="@dimen/radio_text_size"
                 android:text="@string/radio_privacy_policy"/>
         </RadioGroup>
 
@@ -148,10 +150,11 @@
         <Button
             android:id="@+id/btn_create_account"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:text="@string/createAccount"
-            android:textSize="15dp"
+            android:textSize="@dimen/app_text_size"
             android:textColor="@color/appColor"
+            android:textStyle="bold"
             android:textAllCaps="false"
             android:background="@color/md_white_1000"
             app:layout_constraintStart_toStartOf="parent"

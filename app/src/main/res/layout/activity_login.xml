@@ -36,7 +36,7 @@
         <EditText
             android:id="@+id/editText_email"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:layout_marginStart="8dp"
             android:layout_marginLeft="10dp"
             android:layout_marginTop="24dp"
@@ -58,7 +58,7 @@
         <EditText
             android:id="@+id/editText_password"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:layout_marginStart="8dp"
             android:layout_marginLeft="10dp"
             android:layout_marginTop="10dp"
@@ -79,7 +79,7 @@
         <Button
             android:id="@+id/btn_login"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/app_ed_height"
             android:layout_marginStart="8dp"
             android:layout_marginLeft="10dp"
             android:layout_marginTop="10dp"
@@ -88,8 +88,9 @@
             android:background="@color/md_white_1000"
             android:text="@string/log_in"
             android:textAllCaps="false"
+            android:textStyle="bold"
             android:textColor="@color/appColor"
-            android:textSize="15dp"
+            android:textSize="@dimen/app_text_size"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/editText_password" />
@@ -113,24 +114,26 @@
             <Button
                 android:id="@+id/btn_login_two"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="@dimen/app_ed_height"
                 android:layout_weight="1"
                 android:background="@color/appColor"
                 android:text="@string/log_in"
+                android:textStyle="bold"
                 android:textAllCaps="false"
                 android:textColor="@color/md_white_1000"
-                android:textSize="20dp" />
+                android:textSize="@dimen/app_text_size" />
 
             <Button
                 android:id="@+id/btn_sign_up"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="@dimen/app_ed_height"
                 android:layout_weight="1"
                 android:background="@color/transparent"
                 android:text="@string/signUp"
+                android:textStyle="bold"
                 android:textAllCaps="false"
                 android:textColor="@color/md_white_1000"
-                android:textSize="20dp" />
+                android:textSize="@dimen/app_text_size" />
         </LinearLayout>
 
     </android.support.constraint.ConstraintLayout>

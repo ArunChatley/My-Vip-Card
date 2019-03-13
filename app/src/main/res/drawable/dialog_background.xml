@@ -5,7 +5,7 @@
     <solid android:color="@color/appColor" />
 
     <!-- Border Color -->
-    <stroke android:width="2dp" android:color="#fff" />
+    <stroke android:width="2dp" android:color="@color/md_white_1000" />
 
     <!-- Round Corners -->
     <!--  <corners android:radius="5dp" />-->

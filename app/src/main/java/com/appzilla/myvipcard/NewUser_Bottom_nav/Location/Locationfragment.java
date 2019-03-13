@@ -12,10 +12,10 @@ import com.appzilla.myvipcard.R;
 /**
  * A simple {@link Fragment} subclass.
  */
-public class Locationragment extends Fragment {
+public class Locationfragment extends Fragment {
 
 
-    public Locationragment() {
+    public Locationfragment() {
         // Required empty public constructor
     }
 

@@ -4,8 +4,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="10dp"
     tools:context=".Corporate.User.UserFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -16,22 +26,23 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:layout_weight=".8"
+            android:layout_weight="1"
             android:text="Users"
+            android:gravity="center"
+            android:textStyle="bold"
             android:textColor="@color/appColor"
-            android:textSize="20sp" />
+            android:textSize="@dimen/heading_text" />
+
 
         <EditText
             android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_marginLeft="10dp"
-            android:layout_weight="3.2"
+            android:layout_height="@dimen/app_ed_height"
+            android:layout_weight="3"
             android:background="@drawable/ed_background"
-            android:hint="Search..."
-            android:padding="5dp"
+            android:hint="@string/Search"
+            android:padding="8dp"
             android:textColor="@color/md_white_1000"
-            android:textSize="20sp" />
+            android:textSize="@dimen/app_text_size" />
     </LinearLayout>
 
 
@@ -55,7 +66,7 @@
             android:gravity="center"
             android:text="Code"
             android:textColor="@color/md_white_1000"
-            android:textSize="20sp" />
+            android:textSize="@dimen/app_text_size" />
 
         <TextView
             android:layout_width="match_parent"
@@ -65,7 +76,7 @@
             android:gravity="center"
             android:text="Status"
             android:textColor="@color/md_white_1000"
-            android:textSize="20sp" />
+            android:textSize="@dimen/app_text_size" />
 
         <TextView
             android:layout_width="match_parent"
@@ -75,7 +86,7 @@
             android:gravity="center"
             android:text="Name"
             android:textColor="@color/md_white_1000"
-            android:textSize="20sp" />
+            android:textSize="@dimen/app_text_size" />
 
         <TextView
             android:layout_width="match_parent"
@@ -85,7 +96,7 @@
             android:gravity="center"
             android:text="Action"
             android:textColor="@color/md_white_1000"
-            android:textSize="20sp" />
+            android:textSize="@dimen/app_text_size" />
 
     </LinearLayout>
 
@@ -253,4 +264,6 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="#757575" />
+    </LinearLayout>
+</ScrollView>
 </LinearLayout>
