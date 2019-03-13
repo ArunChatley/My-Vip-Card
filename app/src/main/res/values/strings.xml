@@ -54,7 +54,9 @@
     <string name="Premium_plan">The above <b> PLUS </b> over 2,500 national discounts <b> AND </b> up to 40% off cinema! \n
     \u00A3 4.99 a month \n OR \u00A3 49.99 a year (2 months free!) </string>
     <string name="Premium_plan_subscription">The above <b> PLUS </b> over 2,500 national \ndiscounts <b> AND </b> up to 40% off cinema!\n£4.99 a month per staff members \n(price breaks at 50 and 100 members) </string>
+
     <string name="subcription_classic">Discount on over 500 products and \nservices from businesses in Hampshire.\n£3 3.99 a month per staff member\n(price breaks at 50 and 100 members)</string>
+
     <string name="subcription_perMonth">£39.90 per month</string>
     <string name="subcription_note">Both packages include access to our corporate - only discount, Which are a set of discounts aimed at providing cost saving for business customers.</string>
     <string name="Quantity">Quantity</string>
@@ -66,4 +68,10 @@
     <string name="Postcode">Postcode</string>
     <string name="Card_no">Card number</string>
     <string name="expire_date">Expiry Date</string>
+    <string name="Search_postcode">Search PostCode...</string>
+    <string name="view_qr">View QR Code</string>
+
+    <string name="classic">Discount on over 500 products and services from \nbusinesses in Hampshire.\nPlaying Monthly\n£3 3.99 a month</string>
+    <string name="discount">Discount over 3000 products and services from \nnational businesses, and 40% of cinema!</string>
+
 </resources>

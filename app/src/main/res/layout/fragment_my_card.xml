@@ -63,6 +63,20 @@
                 android:textSize="@dimen/app_text_size"
                 android:textStyle="bold" />
 
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/app_ed_height"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@color/appColor"
+                android:text="@string/view_qr"
+                android:textAllCaps="false"
+                android:textColor="@color/md_white_1000"
+                android:textSize="@dimen/app_text_size"
+                android:textStyle="bold" />
+
         </LinearLayout>
     </ScrollView>
 

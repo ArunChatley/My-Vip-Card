@@ -1,19 +1,35 @@
 package com.appzilla.myvipcard.NewUser_Bottom_nav.Location;
 
 
+import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
 import com.appzilla.myvipcard.R;
+
+import java.util.ArrayList;
 
 /**
  * A simple {@link Fragment} subclass.
  */
 public class Locationfragment extends Fragment {
+    private View view;
+    private Context context;
+    private RecyclerView recylerView_Location;
+    private ArrayList<LocationModel> arrayList=new ArrayList<LocationModel>();
 
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        this.context=context;
+    }
 
     public Locationfragment() {
         // Required empty public constructor
@@ -23,8 +39,46 @@ public class Locationfragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        view=inflater.inflate(R.layout.fragment_locationfragment, container, false);
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_locationragment, container, false);
+        recylerView_Location= view.findViewById(R.id.recylerView_Location);
+
+        myLocation();
+
+
+
+        return view;
+    }
+
+
+    private void myLocation() {
+
+        final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
+        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+        recylerView_Location.setLayoutManager(layoutManager);
+
+        LocationAdapter calcAdapter = new LocationAdapter(Vishu(), context);
+        recylerView_Location.setAdapter(calcAdapter);
+
+
+
+    }
+    public ArrayList<LocationModel> Vishu(){
+
+        LocationModel obj1=new LocationModel("Halo Skin Care","Halo Skin Care",R.drawable.pizza);
+        LocationModel obj2=new LocationModel("Halo Skin Care","Halo Skin Care",R.drawable.pizza);
+        LocationModel obj3=new LocationModel("Halo Skin Care","Halo Skin Care",R.drawable.pizza);
+        LocationModel obj4=new LocationModel("Halo Skin Care","Halo Skin Care",R.drawable.pizza);
+        LocationModel obj5=new LocationModel("Halo Skin Care","Halo Skin Care",R.drawable.pizza);
+        LocationModel obj6=new LocationModel("Halo Skin Care","Halo Skin Care",R.drawable.pizza);
+        arrayList.add(obj1);
+        arrayList.add(obj2);
+        arrayList.add(obj3);
+        arrayList.add(obj4);
+        arrayList.add(obj5);
+        arrayList.add(obj6);
+
+        return arrayList;
     }
 
 }
