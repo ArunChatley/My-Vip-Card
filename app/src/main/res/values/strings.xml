@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">MyVipCard</string>
+
+    <string name="radio_terms">I accept the terms of service</string>
+    <string name="radio_privacy_policy">I accept the privacy policy</string>
+    <string name="username_email">Username / E-mail</string>
+    <string name="Password">Password</string>
+    <string name="log_in">Log In</string>
+    <string name="signUp">Sign Up</string>
+    <string name="Name">Name</string>
+    <string name="email">E-mail</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="createAccount">Create Account</string>
+    <string name="radio_classic">Discounts on over 500 products and \nservices from business in Hampshire.\n£3.99 a
+        month \nOR £3.99 a year (2 months free!)
+    </string>
+    <string name="text_classic">Classic</string>
+    <string name="text_premium">Premium</string>
+    <string name="radio_premium">The above <b>PLUS</b> over 2,500 national \ndiscounts <b>AND</b> upto 40% off cinemal \n£4.99 a
+        month \nOR £49.99 a year (2 months free!)
+    </string>
+    <string name="selectPlan">Select a Plan</string>
+    <string name="checkout">Checkout</string>
+    <string name="billing_period">Billing Period</string>
+    <string name="postcode">Billing Postcode</string>
+    <string name="cardNumber">Card Number</string>
+    <string name="expirydate">Expiry Date</string>
+    <string name="cvc">CVC</string>
+    <string name="add_coupon">+ Add Coupon</string>
+    <string name="month">£3.99 a month</string>
+    <string name="note">Note, this subscription will automatically renew \nevery month unless cancelled</string>
+    <string name="bottom_nav_card">Card</string>
+    <string name="bottom_nav_location">Location</string>
+    <string name="bottom_nav_tracker">Tracker</string>
+    <string name="bottom_nav_profile">Profile</string>
+    <string name="bottom_nav_rewards">Rewards</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="select">Select</string>
+    <string name="distance">Distance</string>
+    <string name="type">Type</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
+    <string name="apply">Apply</string>
+    <string name="are_you_sure">Are you sure want to create \na business account?</string>
+    <string name="action_reserved">This action cannot be reserved.</string>
+    <string name="bussiness_customer">Business customers only.</string>
+    <string name="proceed_button">Proceed</string>
+    <string name="you_sure">Are You Sure?</string>
+    <string name="bottom_nav_user">Users</string>
+    <string name="bottom_nav_subscription">Subscription</string>
+
+    <string name="Premium_plan">The above <b> PLUS </b> over 2,500 national discounts <b> AND </b> up to 40% off cinema! \n
+    \u00A3 4.99 a month \n OR \u00A3 49.99 a year (2 months free!) </string>
+    <string name="Premium_plan_subscription">The above <b> PLUS </b> over 2,500 national \ndiscounts <b> AND </b> up to 40% off cinema!\n£4.99 a month per staff members \n(price breaks at 50 and 100 members) </string>
+    <string name="subcription_classic">Discount on over 500 products and \nservices from businesses in Hampshire.\n£3 3.99 a month per staff member\n(price breaks at 50 and 100 members)</string>
+    <string name="subcription_perMonth">£39.90 per month</string>
+    <string name="subcription_note">Both packages include access to our corporate - only discount, Which are a set of discounts aimed at providing cost saving for business customers.</string>
+    <string name="Quantity">Quantity</string>
+</resources>

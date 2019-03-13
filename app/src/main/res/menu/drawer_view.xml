@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <item
+        android:id="@+id/bottom_nav_card"
+        android:icon="@mipmap/card"
+        android:title="@string/bottom_nav_card" />
+    <item
+        android:id="@+id/bottom_nav_location"
+        android:icon="@mipmap/location"
+        android:title="@string/bottom_nav_location" />
+
+    <item
+        android:id="@+id/bottom_nav_tracker"
+        android:icon="@mipmap/tracker"
+        android:title="@string/bottom_nav_tracker" />
+
+    <item
+        android:id="@+id/bottom_nav_profile"
+        android:icon="@mipmap/profile"
+        android:title="@string/bottom_nav_profile" />
+    <item
+        android:id="@+id/bottom_nav_rewards"
+        android:icon="@mipmap/rewards"
+        android:title="@string/bottom_nav_rewards" />
+</menu>

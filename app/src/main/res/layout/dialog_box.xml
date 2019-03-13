@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/md_white_1000">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/type"
+        android:textSize="25dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginRight="10dp"
+        android:textColor="@color/appColor"/>
+
+    <EditText
+        android:id="@+id/editText_email"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="10dp"
+        android:background="@drawable/edit_text_teal_color"
+        android:padding="8dp"
+        android:hint="@string/select"
+        android:inputType="textEmailAddress"
+        android:maxLength="35"
+        android:maxLines="1"
+        android:textColor="@color/appColor"
+        android:textColorHint="@color/appColor" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/distance"
+        android:textSize="25dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginRight="10dp"
+        android:textColor="@color/appColor"/>
+
+    <android.support.v7.widget.AppCompatSeekBar
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:outlineAmbientShadowColor="@color/appColor"
+        android:outlineSpotShadowColor="@color/appColor"/>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="10dp">
+
+    <EditText
+        android:id="@+id/editText_from_date"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="40dp"
+        android:background="@drawable/edit_text_teal_color"
+        android:padding="8dp"
+        android:hint="@string/from"
+        android:inputType="textEmailAddress"
+        android:maxLength="35"
+        android:maxLines="1"
+        android:textColor="@color/appColor"
+        android:textColorHint="@color/appColor" />
+
+    <EditText
+        android:id="@+id/editText_to_date"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="40dp"
+        android:background="@drawable/edit_text_teal_color"
+        android:padding="8dp"
+        android:hint="@string/to"
+        android:inputType="textEmailAddress"
+        android:maxLength="35"
+        android:maxLines="1"
+        android:textColor="@color/appColor"
+        android:textColorHint="@color/appColor" />
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_apply"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/appColor"
+        android:padding="8dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="10dp"
+        android:text="@string/apply"
+        android:textAllCaps="false"
+        android:textColor="@color/md_white_1000" />
+
+
+
+
+
+
+</LinearLayout>
