@@ -53,7 +53,6 @@ public class SelectPlanActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-
                 dialog.show();
 
 

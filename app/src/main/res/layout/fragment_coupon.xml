@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="10dp"
+    tools:context=".Admin.Coupons.CouponsFragment">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Coupons"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/colorPrimaryDark"/>
+
+    <LinearLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="10dp">
+
+        <EditText android:layout_width="0dp"
+            android:layout_weight="1.5"
+            android:layout_height="match_parent"
+            android:hint="Search"
+            android:textColor="@color/md_grey_600"
+            android:textSize="15sp"
+            android:background="@drawable/ed_background"
+            android:padding="10dp"
+            />
+        <Button
+            android:id="@+id/idAddCoupon"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="15sp"
+            android:background="@color/colorPrimaryDark"
+            android:textColor="@color/md_white_1000"
+            android:layout_marginLeft="10dp"
+            android:text="Add Coupons"
+            android:textAllCaps="false"/>
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="10dp">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:id="@+id/headerScroll"
+            android:layout_height="60dp">
+
+            <LinearLayout android:orientation="horizontal"
+                android:background="@color/colorPrimary"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:id="@+id/txtName"
+                    android:textStyle="bold"
+                    android:text="Code"
+                    android:textAllCaps="true"
+                    android:gravity="center|start"
+                    android:paddingLeft="10dp"
+                    android:textColor="@android:color/white"
+                    android:layout_height="match_parent"/>
+
+                <TextView
+                    android:layout_width="120dp"
+                    android:id="@+id/txtLogo"
+                    android:textStyle="bold"
+                    android:text="Discount"
+                    android:textAllCaps="true"
+                    android:gravity="center|start"
+                    android:textColor="@android:color/white"
+                    android:layout_height="match_parent"/>
+
+                <TextView
+                    android:layout_width="120dp"
+                    android:id="@+id/txtLocation"
+                    android:textStyle="bold"
+                    android:gravity="center|start"
+                    android:text="Type"
+                    android:textAllCaps="true"
+                    android:textColor="@android:color/white"
+                    android:layout_height="match_parent"/>
+
+                <TextView
+                    android:layout_width="110dp"
+                    android:id="@+id/txtStadiumName"
+                    android:gravity="center|start"
+                    android:textStyle="bold"
+                    android:text="Uses"
+                    android:textAllCaps="true"
+                    android:textColor="@android:color/white"
+                    android:layout_height="match_parent"/>
+
+                <TextView
+                    android:layout_width="120dp"
+                    android:id="@+id/txtLeagueName"
+                    android:textStyle="bold"
+                    android:gravity="center|start"
+                    android:text="Status"
+                    android:textAllCaps="true"
+                    android:textColor="@android:color/white"
+                    android:layout_height="match_parent"/>
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:id="@+id/txtCoachName"
+                    android:gravity="center|start"
+                    android:textStyle="bold"
+                    android:text="Action"
+                    android:textAllCaps="true"
+                    android:textColor="@android:color/white"
+                    android:layout_height="match_parent"/>
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+        <android.support.v7.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:id="@+id/rvClub"
+            android:background="@color/md_grey_600"
+            android:layout_height="match_parent">
+
+        </android.support.v7.widget.RecyclerView>
+
+    </LinearLayout>
+</LinearLayout>
