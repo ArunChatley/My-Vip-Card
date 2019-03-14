@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:id="@+id/headerScroll"
+        android:layout_height="60dp">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:background="@color/md_white_1000"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:layout_width="100dp"
+                android:id="@+id/vc_code"
+                android:textStyle="bold"
+                android:text="Code"
+                android:textAllCaps="true"
+                android:gravity="center|start"
+                android:paddingLeft="10dp"
+                android:textColor="@color/md_grey_600"
+                android:layout_height="match_parent"/>
+
+            <TextView
+                android:layout_width="120dp"
+                android:id="@+id/vc_discount"
+                android:textStyle="bold"
+                android:text="Discount"
+                android:textAllCaps="true"
+                android:gravity="center|start"
+                android:textColor="@color/md_grey_600"
+                android:layout_height="match_parent"/>
+
+            <TextView
+                android:layout_width="120dp"
+                android:id="@+id/vc_type"
+                android:textStyle="bold"
+                android:gravity="center|start"
+                android:text="Type"
+                android:textAllCaps="true"
+                android:textColor="@color/md_grey_600"
+                android:layout_height="match_parent"/>
+
+            <TextView
+                android:layout_width="110dp"
+                android:id="@+id/vc_uses"
+                android:gravity="center|start"
+                android:textStyle="bold"
+                android:text="Uses"
+                android:textAllCaps="true"
+                android:textColor="@color/md_grey_600"
+                android:layout_height="match_parent"/>
+
+            <TextView
+                android:layout_width="120dp"
+                android:id="@+id/vc_status"
+                android:textStyle="bold"
+                android:gravity="center|start"
+                android:text="Status"
+                android:textAllCaps="true"
+                android:textColor="@color/md_grey_600"
+                android:layout_height="match_parent"/>
+
+            <TextView
+                android:layout_width="100dp"
+                android:id="@+id/vc_action"
+                android:gravity="center|start"
+                android:textStyle="bold"
+                android:text="Action"
+                android:textAllCaps="true"
+                android:textColor="@color/md_grey_600"
+                android:layout_height="match_parent"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+
+
+
+
+</LinearLayout>

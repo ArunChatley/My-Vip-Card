@@ -6,25 +6,29 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/my_icon"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/round_icon"
         android:supportsRtl="true"
         android:theme="@style/MyStyle">
-        <activity android:name=".Admin.AdminActivity"></activity>
-        <activity android:name=".Corporate.CorporateActivity"></activity>
-        <activity android:name=".SignUp.SignUpActivity"></activity>
-        <activity android:name=".SelectPlan.SelectPlanActivity"></activity>
-        <activity android:name=".NewUser_Bottom_nav.BottomNavActivity"></activity>
-        <activity android:name=".Login.LoginActivity">
+        <activity android:name=".Admin.AdminActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".Corporate.CorporateActivity"></activity>
+        <activity android:name=".SignUp.SignUpActivity"></activity>
+        <activity android:name=".SelectPlan.SelectPlanActivity"></activity>
+        <activity android:name=".NewUser_Bottom_nav.BottomNavActivity"></activity>
+        <activity android:name=".Login.LoginActivity">
+
+        </activity>
         <activity android:name=".CheckOutPlan.CheckOutActivity"></activity>
-        <activity android:name=".MainActivity" />
+        <activity android:name=".MainActivity" >
+
+        </activity>
     </application>
 
 </manifest>

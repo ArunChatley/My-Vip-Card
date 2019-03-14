@@ -14,7 +14,7 @@
         android:text="Coupons"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:textColor="@color/colorPrimaryDark"/>
+        android:textColor="@color/appColor"/>
 
     <LinearLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -37,7 +37,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textSize="15sp"
-            android:background="@color/colorPrimaryDark"
+            android:background="@color/appColor"
             android:textColor="@color/md_white_1000"
             android:layout_marginLeft="10dp"
             android:text="Add Coupons"
@@ -58,7 +58,7 @@
             android:layout_height="60dp">
 
             <LinearLayout android:orientation="horizontal"
-                android:background="@color/colorPrimary"
+                android:background="@color/appColor"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent">
 
@@ -128,9 +128,8 @@
         </HorizontalScrollView>
 
         <android.support.v7.widget.RecyclerView
+            android:id="@+id/rv_Coupon"
             android:layout_width="match_parent"
-            android:id="@+id/rvClub"
-            android:background="@color/md_grey_600"
             android:layout_height="match_parent">
 
         </android.support.v7.widget.RecyclerView>
