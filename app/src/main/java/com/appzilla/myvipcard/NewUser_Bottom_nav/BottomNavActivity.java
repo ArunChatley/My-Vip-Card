@@ -14,12 +14,6 @@ import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
-import android.view.Window;
-import android.widget.Toast;
-
-import com.appzilla.myvipcard.Corporate.CorporateProfile.CorporateProfileFragment;
-import com.appzilla.myvipcard.Corporate.User.UserFragment;
-import com.appzilla.myvipcard.NewUser_Bottom_nav.Location.LocationAdapter;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.Location.LocationModel;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.Location.Locationfragment;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.MyCardFragment.MyCardFragment;
