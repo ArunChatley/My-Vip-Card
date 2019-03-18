@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -37,7 +39,8 @@
                     android:id="@+id/text_LocationOne"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="8dp"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="8dp"
                     android:text="Halo Skin Care"
                     android:textColor="@color/appColor"
                     android:textSize="@dimen/heading_text"
@@ -47,7 +50,7 @@
                     android:id="@+id/text_Locationtwo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="8dp"
+                    android:paddingLeft="8dp"
                     android:text="Halo Skin Care"
                     android:textColor="@color/appColor"
                     android:textSize="@dimen/app_text_size" />
@@ -56,7 +59,7 @@
                     android:id="@+id/text_Locationthree"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="8dp"
+                    android:paddingLeft="8dp"
                     android:text="Halo Skin Care"
                     android:textColor="@color/appColor"
                     android:textSize="@dimen/app_text_size" />

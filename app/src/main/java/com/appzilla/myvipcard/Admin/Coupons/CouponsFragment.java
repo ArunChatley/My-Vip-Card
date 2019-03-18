@@ -1,6 +1,7 @@
 package com.appzilla.myvipcard.Admin.Coupons;
 
 import android.app.Dialog;
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
@@ -108,7 +109,10 @@ public class CouponsFragment extends Fragment {
     }
 
     private void adminCouponList() {
-
+        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
         AndroidNetworking.post(Api.FETCH_COUPON_LISTING)
                 .addBodyParameter("access_token","fsdf")
                 .build()
@@ -131,6 +135,7 @@ public class CouponsFragment extends Fragment {
                                     data.add(new DataBean(couponCode,discount,type,uses,"active","suspended"));
                                     final FixTableAdapter fixTableAdapter = new FixTableAdapter(title,data);
                                     fixTableLayout.setAdapter(fixTableAdapter);
+                                    dialog.dismiss();
 
 //                                    Toast.makeText(context, ""+couponCode+" "+discount+" "+type+" "+uses, Toast.LENGTH_SHORT).show();
 
@@ -139,16 +144,19 @@ public class CouponsFragment extends Fragment {
                             } catch (JSONException e) {
                                 e.printStackTrace();
                                 Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
+                                dialog.dismiss();
                             }
 
                         }else if ((response.optString("responseCode")).equals(String.valueOf(0))){
                             response.optString("responseMessage");
                             Toast.makeText(context,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
                         }
                     }
                     @Override
                     public void onError(ANError anError) {
                         Log.i("Error "," "+anError);
+                        dialog.dismiss();
 
                     }
                 });
@@ -213,7 +221,10 @@ public class CouponsFragment extends Fragment {
     }
 
     private void couponAdd() {
-
+        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
         AndroidNetworking.post(Api.ADD_COUPON_API)
                 .addBodyParameter("couponCode",mycouponCode)
                 .addBodyParameter("discount",couponValue)
@@ -233,10 +244,12 @@ public class CouponsFragment extends Fragment {
                     Toast.makeText(context,  response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
                     dialog_couponCode.setText("");
                     dialog_couponValue.setText("");
+                    dialog.dismiss();
 
                 }else if ((response.optString("responseCode")).equals(String.valueOf(0))){
                     response.optString("responseMessage");
                     Toast.makeText(context,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
                 }
 
 
@@ -246,6 +259,7 @@ public class CouponsFragment extends Fragment {
             public void onError(ANError anError) {
                 Log.i("anError",""+anError.getErrorBody());
                 Toast.makeText(context, anError.getErrorBody(), Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
             }
         });
 

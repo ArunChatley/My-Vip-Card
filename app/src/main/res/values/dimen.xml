@@ -10,4 +10,10 @@
     <dimen name="app_ed_height">40dp</dimen>
     <dimen name="heading_text">25sp</dimen>
     <dimen name="app_text_note">16sp</dimen>
+
+
+    <dimen name="activityPadding">16dp</dimen>
+    <dimen name="placeholderImage">60dp</dimen>
+    <dimen name="placeholderTextHeight">8dp</dimen>
+    <dimen name="padding_10">10dp</dimen>
 </resources>

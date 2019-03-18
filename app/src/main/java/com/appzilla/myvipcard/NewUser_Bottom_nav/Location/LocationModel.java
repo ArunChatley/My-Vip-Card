@@ -2,15 +2,19 @@ package com.appzilla.myvipcard.NewUser_Bottom_nav.Location;
 
 public class LocationModel {
 
-    String text_locationOne,text_locationTwo;
+    String text_locationOne;
+    String text_locationTwo;
+
+    String text_locationThree;
     Integer AuthorImage;
 
-    public LocationModel(String text_locationOne, String text_locationTwo, Integer authorImage) {
+
+    public LocationModel(String text_locationOne, String text_locationTwo, String text_locationThree, Integer authorImage) {
         this.text_locationOne = text_locationOne;
         this.text_locationTwo = text_locationTwo;
+        this.text_locationThree = text_locationThree;
         AuthorImage = authorImage;
     }
-
 
     public LocationModel() {
     }
@@ -37,5 +41,13 @@ public class LocationModel {
 
     public void setAuthorImage(Integer authorImage) {
         AuthorImage = authorImage;
+    }
+
+    public String getText_locationThree() {
+        return text_locationThree;
+    }
+
+    public void setText_locationThree(String text_locationThree) {
+        this.text_locationThree = text_locationThree;
     }
 }

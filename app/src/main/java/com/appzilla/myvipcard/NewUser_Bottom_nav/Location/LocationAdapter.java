@@ -43,6 +43,7 @@ public class LocationAdapter extends RecyclerView.Adapter<LocationAdapter.MyView
         holder.imageView.setImageResource(arrayList.get(position).getAuthorImage());
         holder.text_LocationOne.setText(arrayList.get(position).getText_locationOne());
         holder.text_Locationtwo.setText(arrayList.get(position).getText_locationTwo());
+        holder.text_Locationthree.setText(arrayList.get(position).getText_locationThree());
 
 
     }

@@ -66,7 +66,7 @@ public class CorporateActivity extends AppCompatActivity {
             public void onClick(View v) {
                 FragmentManager fm=getSupportFragmentManager();
                 FragmentTransaction ft=fm.beginTransaction();
-                ft.replace(R.id.container_corporate,new UserProfileFragment());
+                ft.replace(R.id.container_corporate,new CorporateProfileFragment());
                 ft.commit();
 
             }

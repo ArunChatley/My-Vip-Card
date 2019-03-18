@@ -1,8 +1,10 @@
 package com.appzilla.myvipcard.Admin.membership;
 
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
 import android.support.v4.app.Fragment;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -57,11 +59,21 @@ public class MembershipFragment extends Fragment {
         // Inflate the layout for this fragment
         view=inflater.inflate(R.layout.fragment_membership, container, false);
         fixTableLayout = view.findViewById(R.id.fixTableLayout);
+        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
 
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            public void run() {
+                dialog.dismiss();
+                data.add(new DataBean("Rajesh Yadav","raj@gmail.com","classic","date","active","suspended"));
+                final FixTableAdapter fixTableAdapter = new FixTableAdapter(title,data);
+                fixTableLayout.setAdapter(fixTableAdapter);
+            }
+        }, 3000);
 //        adminCouponList();
-        data.add(new DataBean("Rajesh Yadav","raj@gmail.com","classic","date","active","suspended"));
-        final FixTableAdapter fixTableAdapter = new FixTableAdapter(title,data);
-        fixTableLayout.setAdapter(fixTableAdapter);
 
         return view;
     }

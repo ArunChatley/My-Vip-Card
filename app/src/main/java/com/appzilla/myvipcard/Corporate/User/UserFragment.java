@@ -1,8 +1,10 @@
 package com.appzilla.myvipcard.Corporate.User;
 
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
 import android.support.v4.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -49,29 +51,43 @@ public class UserFragment extends Fragment {
 
         fixTableLayout = view.findViewById(R.id.fixTableLayout);
 
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
-        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
 
-        final UserTableAdapter fixTableAdapter = new UserTableAdapter(title,data);
-        fixTableLayout.setAdapter(fixTableAdapter);
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            public void run() {
+                dialog.dismiss();
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+                data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+
+                final UserTableAdapter fixTableAdapter = new UserTableAdapter(title,data);
+                fixTableLayout.setAdapter(fixTableAdapter);
+
+
+            }
+        }, 3000);
+
 
         return view;
     }

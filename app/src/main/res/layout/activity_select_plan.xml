@@ -58,10 +58,9 @@
             android:id="@+id/rg_classic"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="10dp"
             android:background="@color/md_white_1000"
             android:orientation="vertical"
-            android:layout_marginTop="76dp"
+            android:layout_marginTop="60dp"
             app:layout_constraintTop_toBottomOf="@+id/linearLayout"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginLeft="15dp"
@@ -76,6 +75,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="30dp"
+                android:paddingTop="10dp"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
                 android:textSize="@dimen/app_text_size"
                 android:textColor="@color/md_grey_800"
                 android:text="@string/text_classic"/>
@@ -84,19 +86,56 @@
                 android:id="@+id/rd_classic"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingTop="6dp"
+                android:paddingRight="10dp"
+                android:layout_gravity="center"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
                 android:textSize="@dimen/radio_text_size"
                 android:buttonTint="@color/appColor"
                 android:textColor="@color/md_grey_700"
                 android:text="@string/radio_classic"/>
 
-        </RadioGroup>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/appColor" />
 
+
+            <TextView
+                android:id="@+id/header_premium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="30dp"
+                android:layout_marginTop="10dp"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:textSize="@dimen/app_text_size"
+                android:textColor="@color/md_grey_800"
+                android:text="@string/text_premium"/>
+
+            <RadioButton
+                android:id="@+id/rb_premium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="6dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginLeft="10dp"
+                android:layout_gravity="center"
+                android:textSize="@dimen/radio_text_size"
+                android:buttonTint="@color/appColor"
+                android:textColor="@color/md_grey_700"
+                android:text="@string/radio_premium"/>
+        </RadioGroup>
 
         <RadioGroup
             android:id="@+id/rg_premium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="10dp"
+            android:visibility="gone"
             android:background="@color/md_white_1000"
             android:orientation="vertical"
             android:layout_marginTop="10dp"
@@ -109,23 +148,6 @@
             android:layout_marginStart="8dp"
             app:layout_constraintHorizontal_bias="0.0">
 
-            <TextView
-                android:id="@+id/header_premium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="30dp"
-                android:textSize="@dimen/app_text_size"
-                android:textColor="@color/md_grey_800"
-                android:text="@string/text_premium"/>
-
-            <RadioButton
-                android:id="@+id/rb_premium"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="@dimen/radio_text_size"
-                android:buttonTint="@color/appColor"
-                android:textColor="@color/md_grey_700"
-                android:text="@string/radio_premium"/>
 
         </RadioGroup>
 
@@ -139,7 +161,7 @@
             android:textColor="@color/appColor"
             android:textAllCaps="false"
             android:textStyle="bold"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="15dp"
             app:layout_constraintTop_toBottomOf="@+id/rg_premium"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="8dp"

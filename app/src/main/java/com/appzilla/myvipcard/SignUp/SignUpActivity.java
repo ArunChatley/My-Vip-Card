@@ -1,5 +1,6 @@
 package com.appzilla.myvipcard.SignUp;
 
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -16,6 +17,7 @@ import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.Admin.AdminActivity;
+import com.appzilla.myvipcard.CheckOutPlan.CheckOutActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SelectPlan.SelectPlanActivity;
 import com.google.gson.JsonObject;
@@ -61,12 +63,16 @@ public class SignUpActivity extends AppCompatActivity {
         editText_email = findViewById(R.id.editText_email);
         editText_password = findViewById(R.id.editText_password);
         editText_confirmPassword = findViewById(R.id.editText_confirmPassword);
-        radioGroup = findViewById(R.id.radioGroup);
+//        radioGroup = findViewById(R.id.radioGroup);
         radio_terms = findViewById(R.id.radio_terms);
         radio_privacy_policy = findViewById(R.id.radio_privacy_policy);
     }
 
     private void registerCall() {
+        final ProgressDialog dialog = new ProgressDialog(SignUpActivity.this,R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
         AndroidNetworking.post(Api.REGISTRATION_API)
                 .addBodyParameter("userType","user")
                 .addBodyParameter("fullName",user_name)
@@ -82,16 +88,18 @@ public class SignUpActivity extends AppCompatActivity {
                         if ((response.optString("responseCode")).equals(String.valueOf(200))) {
                             response.optString("responseMessage");
                             Toast.makeText(SignUpActivity.this,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(SignUpActivity.this, AdminActivity.class));
+                            startActivity(new Intent(SignUpActivity.this, SelectPlanActivity.class));
 
                             editText_name.setText("");
                             editText_email.setText("");
                             editText_password.setText("");
                             editText_confirmPassword.setText("");
+                            dialog.dismiss();
                         }
                         else if((response.optString("responseCode")).equals(String.valueOf(0))){
                             response.optString("responseMessage");
                             Toast.makeText(SignUpActivity.this,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
                         }
                     }
 
@@ -99,6 +107,7 @@ public class SignUpActivity extends AppCompatActivity {
                     public void onError(ANError anError) {
                         Log.i("anError",""+anError.getErrorBody());
                         Toast.makeText(SignUpActivity.this, anError.getErrorBody(), Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
 
                     }
                 });
