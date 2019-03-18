@@ -1,43 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".Corporate.CorporateActivity">
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    tools:context=".Admin.AdminActivity">
 
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/toolbar_corporate"
+
+    <TextView
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:theme="@style/MyStyle"
-        app:subtitleTextColor="@color/appColor"
-        app:titleTextColor="@color/md_white_1000" />
+        android:layout_height="wrap_content"
+        android:minHeight="?android:attr/actionBarSize"
+        android:background="@color/appColor"
+        android:text="Corporate"
+        android:id="@+id/idTvAdmin"
+        android:gravity="center_vertical"
+        android:textSize="@dimen/app_text_size"
+        android:textColor="@color/md_white_1000"
+        android:padding="8dp"
+        android:textStyle="italic"/>
 
     <FrameLayout
-        android:layout_width="match_parent"
+        android:id="@+id/container_corporate"
+        android:layout_below="@id/idTvAdmin"
+        android:layout_width="fill_parent"
         android:layout_height="match_parent"
-        android:layout_weight="1">
+        android:layout_above="@+id/ll_tabs"/>
 
-        <FrameLayout
-            android:id="@+id/container_corporate"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-        </FrameLayout>
-
-    </FrameLayout>
-
-
-    <android.support.design.widget.BottomNavigationView
-        android:id="@+id/navigationView_corporate"
-        style="@style/BottomNav_Corporate"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_gravity="bottom"
-        app:menu="@menu/menu_corporate" />
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        android:id="@+id/ll_tabs"
+        android:gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:background="@color/appColor">
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/text_cUser"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="52dp"
+            android:text="User"
+            android:textSize="@dimen/app_text_size"
+            android:textAlignment="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:maxLines="1"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:textColor="@color/md_white_1000" />
+
+        <TextView
+            android:id="@+id/text_cSubscription"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="52dp"
+            android:text="Subscription"
+            android:textSize="@dimen/app_text_size"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:textAlignment="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:maxLines="1"
+            android:textColor="@color/md_white_1000" />
+
+        <TextView
+            android:id="@+id/text_cProfile"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="52dp"
+            android:text="Profile"
+            android:textSize="@dimen/app_text_size"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:textAlignment="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:maxLines="1"
+            android:textColor="@color/md_white_1000" />
+
+    </LinearLayout>
+
+</RelativeLayout>
+
+<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+    <!--xmlns:app="http://schemas.android.com/apk/res-auto"-->
+    <!--xmlns:tools="http://schemas.android.com/tools"-->
+    <!--android:layout_width="match_parent"-->
+    <!--android:layout_height="match_parent"-->
+    <!--android:orientation="vertical"-->
+    <!--tools:context=".Corporate.CorporateActivity">-->
+
+    <!--<android.support.v7.widget.Toolbar-->
+        <!--android:id="@+id/toolbar_corporate"-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:layout_height="?attr/actionBarSize"-->
+        <!--android:background="?attr/colorPrimary"-->
+        <!--android:theme="@style/MyStyle"-->
+        <!--app:subtitleTextColor="@color/appColor"-->
+        <!--app:titleTextColor="@color/md_white_1000" />-->
+
+    <!--<FrameLayout-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:layout_height="match_parent"-->
+        <!--android:layout_weight="1">-->
+
+        <!--<FrameLayout-->
+            <!--android:id="@+id/container_corporate"-->
+            <!--android:layout_width="match_parent"-->
+            <!--android:layout_height="match_parent">-->
+        <!--</FrameLayout>-->
+
+    <!--</FrameLayout>-->
+
+
+    <!--<android.support.design.widget.BottomNavigationView-->
+        <!--android:id="@+id/navigationView_corporate"-->
+        <!--style="@style/BottomNav_Corporate"-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:layout_height="50dp"-->
+        <!--android:layout_gravity="bottom"-->
+        <!--app:menu="@menu/menu_corporate" />-->
+
+<!--</LinearLayout>-->
 
 

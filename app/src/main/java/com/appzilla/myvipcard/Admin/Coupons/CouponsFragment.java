@@ -1,12 +1,9 @@
 package com.appzilla.myvipcard.Admin.Coupons;
 
-
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
-import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -17,22 +14,17 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.Toast;
-
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.app.feng.fixtablelayout.FixTableLayout;
 import com.appzilla.myvipcard.APIs.Api;
-import com.appzilla.myvipcard.Login.LoginActivity;
-import com.appzilla.myvipcard.MainActivity;
-import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
-import com.appzilla.myvipcard.NewUser_Bottom_nav.Location.LocationAdapter;
 import com.appzilla.myvipcard.R;
-import com.google.gson.JsonObject;
-
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -45,7 +37,14 @@ public class CouponsFragment extends Fragment {
     private EditText dialog_couponCode,dialog_couponValue;
     private Context context;
     private ArrayList<CouponModel> couponList=new ArrayList<CouponModel>();
-    private String couponCode,discount,type,createBy,status,mycouponCode,couponValue,radioFix,radioPercentage;
+    private String couponCode,discount,type,createBy,status,mycouponCode,couponValue,radioFix,radioPercentage,uses;
+
+    public String[] title = {"Code","Discount","Type","Uses","Status","Action"};
+
+
+     private FixTableLayout fixTableLayout;
+    private List<DataBean> data = new ArrayList<DataBean>();
+
 
     @Override
     public void onAttach(Context context) {
@@ -63,12 +62,13 @@ public class CouponsFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         view=inflater.inflate(R.layout.fragment_coupon, container, false);
-        rv_Coupon=view.findViewById(R.id.rv_Coupon);
+          fixTableLayout = view.findViewById(R.id.fixTableLayout);
         idAddCoupon=view.findViewById(R.id.idAddCoupon);
 
 
 
         couponCall();
+        adminCouponList();
 
         // custom dialog are_you_sure
         final Dialog dialog = new Dialog(context,android.R.style.Theme_Light);
@@ -99,7 +99,6 @@ public class CouponsFragment extends Fragment {
 
                 couponAdd();
 
-
             }
         });
 
@@ -108,37 +107,35 @@ public class CouponsFragment extends Fragment {
         return view;
     }
 
+    private void adminCouponList() {
 
-
-    private void couponCall() {
-
-        AndroidNetworking.post(Api.FETCH_COUPON_API)
+        AndroidNetworking.post(Api.FETCH_COUPON_LISTING)
                 .addBodyParameter("access_token","fsdf")
-                .addBodyParameter("couponId","1")
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override
                     public void onResponse(JSONObject response) {
+
                         Log.i("response",""+response);
                         if (response.optString("responseCode").equals(String.valueOf(200))){
                             response.optString("responseMessage");
-                            Toast.makeText(context,  response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
                             try {
-                                JSONObject userData=response.getJSONObject("userData");
-                                 couponCode=userData.getString("couponCode");
-                                 discount=userData.getString("discount");
-                                 type=userData.getString("type");
-                                 createBy=userData.getString("createBy");
-                                status=userData.getString("status");
+                                JSONArray userData=response.optJSONArray("couponData");
+                                for (int i=0;i<userData.length();i++){
 
-                                final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
-                                layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                                rv_Coupon.setLayoutManager(layoutManager);
+                                    couponCode=userData.getJSONObject(i).optString("couponCode");
+                                    discount=userData.getJSONObject(i).optString("discount");
+                                    type=userData.getJSONObject(i).optString("type");
+                                    uses=userData.getJSONObject(i).optString("createBy");
 
-                                CouponAdapter couponAdapter = new CouponAdapter(MyCouponList(), context);
-                                rv_Coupon.setAdapter(couponAdapter);
+                                    data.add(new DataBean(couponCode,discount,type,uses,"active","suspended"));
+                                    final FixTableAdapter fixTableAdapter = new FixTableAdapter(title,data);
+                                    fixTableLayout.setAdapter(fixTableAdapter);
 
+//                                    Toast.makeText(context, ""+couponCode+" "+discount+" "+type+" "+uses, Toast.LENGTH_SHORT).show();
 
+//                                    Log.i("Mera Data ",""+couponCode+" "+discount+" "+type+" "+createBy+" "+status);
+                                }
                             } catch (JSONException e) {
                                 e.printStackTrace();
                                 Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
@@ -149,13 +146,62 @@ public class CouponsFragment extends Fragment {
                             Toast.makeText(context,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
                         }
                     }
-
                     @Override
                     public void onError(ANError anError) {
-                        Toast.makeText(context, anError.toString(), Toast.LENGTH_SHORT).show();
+                        Log.i("Error "," "+anError);
 
                     }
                 });
+
+    }
+
+
+    private void couponCall() {
+//
+//        AndroidNetworking.post(Api.FETCH_COUPON_API)
+//                .addBodyParameter("access_token","fsdf")
+//                .addBodyParameter("couponId","1")
+//                .build()
+//                .getAsJSONObject(new JSONObjectRequestListener() {
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//                        Log.i("response",""+response);
+//                        if (response.optString("responseCode").equals(String.valueOf(200))){
+//                            response.optString("responseMessage");
+//                            Toast.makeText(context,  response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+//                            try {
+//                                JSONObject userData=response.getJSONObject("userData");
+//                                 couponCode=userData.getString("couponCode");
+//                                 discount=userData.getString("discount");
+//                                 type=userData.getString("type");
+//                                 createBy=userData.getString("createBy");
+//                                status=userData.getString("status");
+//
+//                                final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
+//                                layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+//                                rv_Coupon.setLayoutManager(layoutManager);
+//
+//                                CouponAdapter couponAdapter = new CouponAdapter(MyCouponList(), context);
+//                                rv_Coupon.setAdapter(couponAdapter);
+//
+//
+//                            } catch (JSONException e) {
+//                                e.printStackTrace();
+//                                Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
+//                            }
+//
+//                        }else if ((response.optString("responseCode")).equals(String.valueOf(0))){
+//                            response.optString("responseMessage");
+//                            Toast.makeText(context,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+//                        }
+//                    }
+//
+//                    @Override
+//                    public void onError(ANError anError) {
+//                        Toast.makeText(context, anError.toString(), Toast.LENGTH_SHORT).show();
+//
+//                    }
+//                });
     }
     public ArrayList<CouponModel> MyCouponList(){
 
@@ -172,9 +218,10 @@ public class CouponsFragment extends Fragment {
                 .addBodyParameter("couponCode",mycouponCode)
                 .addBodyParameter("discount",couponValue)
                 .addBodyParameter("type","1")
-                .addBodyParameter("createBy","4")
+                .addBodyParameter("createBy","10")
                 .addBodyParameter("status","1")
                 .addBodyParameter("access_token","dfdsfdsf")
+                .addBodyParameter("useCount","50")
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {
 
@@ -191,6 +238,7 @@ public class CouponsFragment extends Fragment {
                     response.optString("responseMessage");
                     Toast.makeText(context,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
                 }
+
 
             }
 

@@ -3,13 +3,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="4dp"
     android:gravity="center"
     android:orientation="vertical"
+    android:padding="4dp"
     tools:context=".Corporate.Subscription.SubscriptionFragment">
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -18,17 +20,17 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp"
+                android:layout_marginBottom="8dp"
                 android:text="Subscription"
                 android:textColor="@color/appColor"
                 android:textSize="@dimen/app_text_size"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp"
-                android:layout_marginLeft="8dp"
-                android:layout_marginRight="8dp"/>
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="146dp"
+                android:layout_height="130dp"
                 android:layout_marginLeft="8dp"
                 android:layout_marginRight="8dp"
                 android:layout_marginBottom="8dp"
@@ -65,7 +67,7 @@
                         android:layout_gravity="center"
                         android:padding="5dp"
                         android:text="Classic"
-                        android:textColor="@color/md_grey_500"
+                        android:textColor="@color/md_grey_800"
                         android:textSize="@dimen/app_text_size"
                         android:textStyle="bold" />
 
@@ -73,19 +75,19 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:textColor="@color/md_grey_500"
+                        android:padding="4dp"
                         android:text="@string/subcription_classic"
+                        android:textColor="@color/md_grey_700"
                         android:textSize="@dimen/radio_text_size" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="146dp"
+                android:layout_height="130dp"
                 android:layout_marginLeft="8dp"
                 android:layout_marginRight="8dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="6dp"
                 android:background="@drawable/layout_background"
                 android:orientation="horizontal"
                 android:weightSum="10">
@@ -119,7 +121,7 @@
                         android:layout_gravity="center"
                         android:padding="5dp"
                         android:text="Premium"
-                        android:textColor="@color/md_grey_500"
+                        android:textColor="@color/md_grey_800"
                         android:textSize="@dimen/app_text_size"
                         android:textStyle="bold" />
 
@@ -127,43 +129,46 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="8dp"
+                        android:padding="4dp"
                         android:text="@string/Premium_plan_subscription"
-                        android:textColor="@color/md_grey_500"
+                        android:textColor="@color/md_grey_700"
                         android:textSize="@dimen/radio_text_size" />
                 </LinearLayout>
             </LinearLayout>
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp"
                 android:padding="5dp"
-                android:layout_margin="5dp"
-                android:textColor="@color/md_grey_500"
                 android:text="@string/subcription_note"
+                android:textColor="@color/md_grey_700"
                 android:textSize="11dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_marginLeft="10dp"
                 android:layout_marginTop="10dp"
+                android:orientation="horizontal"
                 android:weightSum="2">
 
                 <EditText
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="@dimen/app_ed_height"
+                    android:layout_weight="1"
                     android:background="@drawable/ed_background"
-                    android:padding="5dp"
                     android:hint="@string/Quantity"
-                    android:textColor="@color/md_grey_600"
+                    android:padding="5dp"
+                    android:textColor="@color/md_grey_700"
                     android:textSize="@dimen/app_text_size" />
 
                 <TextView
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="@dimen/app_ed_height"
+                    android:layout_weight="1"
                     android:padding="5dp"
                     android:text="@string/subcription_perMonth"
                     android:textColor="@color/appColor"
@@ -178,32 +183,15 @@
                 android:text="Billing Details"
                 android:textColor="@color/appColor"
                 android:textSize="@dimen/app_text_size" />
+
             <EditText
                 android:layout_width="280dp"
                 android:layout_height="@dimen/app_ed_height"
                 android:layout_marginLeft="10dp"
                 android:background="@drawable/ed_background"
-                android:padding="5dp"
                 android:hint="@string/Postcode"
-                android:textColor="@color/md_grey_600"
-                android:textSize="@dimen/app_text_size" />
-            <EditText
-                android:layout_width="280dp"
-                android:layout_height="@dimen/app_ed_height"
-                android:layout_margin="10dp"
-                android:background="@drawable/ed_background"
                 android:padding="5dp"
-                android:hint="@string/Card_no"
-                android:textColor="@color/md_grey_600"
-                android:textSize="@dimen/app_text_size" />
-            <EditText
-                android:layout_width="280dp"
-                android:layout_height="@dimen/app_ed_height"
-                android:layout_marginLeft="10dp"
-                android:background="@drawable/ed_background"
-                android:padding="5dp"
-                android:hint="@string/expire_date"
-                android:textColor="@color/md_grey_600"
+                android:textColor="@color/md_grey_700"
                 android:textSize="@dimen/app_text_size" />
 
             <EditText
@@ -211,9 +199,29 @@
                 android:layout_height="@dimen/app_ed_height"
                 android:layout_margin="10dp"
                 android:background="@drawable/ed_background"
+                android:hint="@string/Card_no"
                 android:padding="5dp"
+                android:textColor="@color/md_grey_700"
+                android:textSize="@dimen/app_text_size" />
+
+            <EditText
+                android:layout_width="280dp"
+                android:layout_height="@dimen/app_ed_height"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/ed_background"
+                android:hint="@string/expire_date"
+                android:padding="5dp"
+                android:textColor="@color/md_grey_700"
+                android:textSize="@dimen/app_text_size" />
+
+            <EditText
+                android:layout_width="280dp"
+                android:layout_height="@dimen/app_ed_height"
+                android:layout_margin="10dp"
+                android:background="@drawable/ed_background"
                 android:hint="@string/cvc"
-                android:textColor="@color/md_grey_600"
+                android:padding="5dp"
+                android:textColor="@color/md_grey_700"
                 android:textSize="@dimen/app_text_size" />
 
             <Button
@@ -227,8 +235,8 @@
                 android:text="@string/save"
                 android:textAllCaps="false"
                 android:textColor="@color/md_white_1000"
-                android:textStyle="bold"
-                android:textSize="@dimen/app_text_size" />
+                android:textSize="@dimen/app_text_size"
+                android:textStyle="bold" />
         </LinearLayout>
 
 

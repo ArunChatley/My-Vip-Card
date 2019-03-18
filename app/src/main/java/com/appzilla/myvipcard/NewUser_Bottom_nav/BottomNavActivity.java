@@ -9,8 +9,6 @@ import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentTransaction;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
-import android.support.v7.widget.GridLayoutManager;
-import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
@@ -28,9 +26,9 @@ public class BottomNavActivity extends AppCompatActivity {
     private Toolbar toolbar;
     private Fragment fragment;
     private RecyclerView recylerView_Location;
-    private ArrayList<LocationModel> arrayList=new ArrayList<LocationModel>();
+    private ArrayList<LocationModel> arrayList = new ArrayList<LocationModel>();
 
-    private Context context=this;
+    private Context context = this;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,16 +40,14 @@ public class BottomNavActivity extends AppCompatActivity {
 //        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("My Card");
 
-        BottomNavigationView navigation =  findViewById(R.id.bottom_navigation_myCard);
+        BottomNavigationView navigation = findViewById(R.id.bottom_navigation_myCard);
 
-
-
-        FragmentManager fm=getSupportFragmentManager();
-        FragmentTransaction ft=fm.beginTransaction();
-        ft.add(R.id.fragment_container,new MyCardFragment());
+        FragmentManager fm = getSupportFragmentManager();
+        FragmentTransaction ft = fm.beginTransaction();
+        ft.add(R.id.fragment_container, new MyCardFragment());
         ft.commit();
 
-         BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItem
+        BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItem
                 = new BottomNavigationView.OnNavigationItemSelectedListener() {
 
             @Override
@@ -60,43 +56,43 @@ public class BottomNavActivity extends AppCompatActivity {
 
                     case R.id.bottom_nav_card:
 
-                    FragmentManager fm=getSupportFragmentManager();
-                    FragmentTransaction ft=fm.beginTransaction();
-                    ft.replace(R.id.fragment_container,new MyCardFragment());
-                    ft.commit();
+                        FragmentManager fm = getSupportFragmentManager();
+                        FragmentTransaction ft = fm.beginTransaction();
+                        ft.replace(R.id.fragment_container, new MyCardFragment());
+                        ft.commit();
                         break;
 
                     case R.id.bottom_nav_location:
 
-                        FragmentManager fm2=getSupportFragmentManager();
-                        FragmentTransaction ft2=fm2.beginTransaction();
-                        ft2.replace(R.id.fragment_container,new Locationfragment());
+                        FragmentManager fm2 = getSupportFragmentManager();
+                        FragmentTransaction ft2 = fm2.beginTransaction();
+                        ft2.replace(R.id.fragment_container, new Locationfragment());
                         ft2.commit();
                         break;
 
                     case R.id.bottom_nav_tracker:
 
-                        FragmentManager fm3=getSupportFragmentManager();
-                        FragmentTransaction ft3=fm3.beginTransaction();
-                        ft3.replace(R.id.fragment_container,new TrackerFragment());
+                        FragmentManager fm3 = getSupportFragmentManager();
+                        FragmentTransaction ft3 = fm3.beginTransaction();
+                        ft3.replace(R.id.fragment_container, new TrackerFragment());
                         ft3.commit();
                         break;
 
 
                     case R.id.bottom_nav_profile:
 
-                        FragmentManager fm4=getSupportFragmentManager();
-                        FragmentTransaction ft4=fm4.beginTransaction();
-                        ft4.replace(R.id.fragment_container,new UserProfileFragment());
+                        FragmentManager fm4 = getSupportFragmentManager();
+                        FragmentTransaction ft4 = fm4.beginTransaction();
+                        ft4.replace(R.id.fragment_container, new UserProfileFragment());
                         ft4.commit();
                         break;
 
 
                     case R.id.bottom_nav_rewards:
 
-                        FragmentManager fm5=getSupportFragmentManager();
-                        FragmentTransaction ft5=fm5.beginTransaction();
-                        ft5.replace(R.id.fragment_container,new RewardsFragment());
+                        FragmentManager fm5 = getSupportFragmentManager();
+                        FragmentTransaction ft5 = fm5.beginTransaction();
+                        ft5.replace(R.id.fragment_container, new RewardsFragment());
                         ft5.commit();
                         break;
 
@@ -106,10 +102,6 @@ public class BottomNavActivity extends AppCompatActivity {
         };
 
         navigation.setOnNavigationItemSelectedListener(mOnNavigationItem);
-
-
-
-
     }
 
 //    private void loadFragment(Fragment fragment) {

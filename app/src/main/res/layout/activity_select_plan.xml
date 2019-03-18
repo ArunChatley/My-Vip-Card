@@ -39,6 +39,7 @@
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:text="@string/selectPlan"
+                android:textColor="@color/md_white_1000"
                 android:textSize="@dimen/heading_text"/>
             <TextView
                 android:id="@+id/text_checkOut"
@@ -47,6 +48,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/checkout"
                 android:gravity="right"
+                android:textColor="@color/md_white_1000"
                 android:layout_marginLeft="10dp"
                 android:textSize="@dimen/heading_text"/>
         </LinearLayout>
@@ -55,7 +57,7 @@
         <RadioGroup
             android:id="@+id/rg_classic"
             android:layout_width="match_parent"
-            android:layout_height="121dp"
+            android:layout_height="wrap_content"
             android:padding="10dp"
             android:background="@color/md_white_1000"
             android:orientation="vertical"
@@ -75,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="30dp"
                 android:textSize="@dimen/app_text_size"
-                android:textColor="@color/appColor"
+                android:textColor="@color/md_grey_800"
                 android:text="@string/text_classic"/>
 
             <RadioButton
@@ -84,6 +86,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/radio_text_size"
                 android:buttonTint="@color/appColor"
+                android:textColor="@color/md_grey_700"
                 android:text="@string/radio_classic"/>
 
         </RadioGroup>
@@ -112,7 +115,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="30dp"
                 android:textSize="@dimen/app_text_size"
-                android:textColor="@color/appColor"
+                android:textColor="@color/md_grey_800"
                 android:text="@string/text_premium"/>
 
             <RadioButton
@@ -121,6 +124,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/radio_text_size"
                 android:buttonTint="@color/appColor"
+                android:textColor="@color/md_grey_700"
                 android:text="@string/radio_premium"/>
 
         </RadioGroup>
@@ -151,6 +155,7 @@
             android:layout_height="wrap_content"
             android:text="Add Bussiness Code"
             android:gravity="center"
+            android:textColor="@color/md_white_1000"
             android:textSize="@dimen/app_text_size"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginLeft="10dp"
@@ -169,6 +174,7 @@
             android:text="Create Bussiness Account"
             android:gravity="center"
             android:textSize="@dimen/app_text_size"
+            android:textColor="@color/md_white_1000"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginLeft="10dp"
             android:layout_marginStart="8dp"
@@ -180,7 +186,5 @@
             app:layout_constraintHorizontal_bias="0.0"
             android:layout_marginTop="10dp"
             app:layout_constraintTop_toBottomOf="@+id/text_bussinessCode" app:layout_constraintVertical_bias="0.091"/>
-
-
     </android.support.constraint.ConstraintLayout>
 </ScrollView>

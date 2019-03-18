@@ -39,6 +39,7 @@
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:text="@string/selectPlan"
+                android:textColor="@color/md_white_1000"
                 android:textSize="@dimen/heading_text"/>
             <TextView
                 android:id="@+id/text_checkOut"
@@ -48,7 +49,8 @@
                 android:text="@string/checkout"
                 android:gravity="right"
                 android:layout_marginLeft="10dp"
-                android:textSize="@dimen/heading_text"/>
+                android:textSize="@dimen/heading_text"
+                android:textColor="@color/md_white_1000"/>
         </LinearLayout>
 
 

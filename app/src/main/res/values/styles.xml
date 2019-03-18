@@ -13,11 +13,19 @@
         <item name="colorPrimary">@color/appColor</item>
         <item name="colorPrimaryDark">@color/appColorDark</item>
         <item name="colorAccent">@color/md_white_1000</item>
-        <item name="android:textColor">@color/md_white_1000</item>
+        <item name="android:textColor">@color/md_black_1000</item>
         <item name="android:itemBackground">@color/appColor</item>
         <item name="android:textColorSecondary">@color/md_white_1000</item>
     </style>
 
+    <style name="FixTableStyle" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/appColor</item>
+        <item name="colorPrimaryDark">@color/appColorDark</item>
+        <item name="colorAccent">@color/md_white_1000</item>
+        <item name="android:textColor">@color/md_black_1000</item>
+        <item name="android:itemBackground">@color/appColor</item>
+        <item name="android:textColorSecondary">@color/md_grey_600</item>
+    </style>
 
     <style name="BottomNav_Corporate">
         <item name="android:background">@color/appColor</item>

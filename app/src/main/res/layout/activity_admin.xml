@@ -34,6 +34,7 @@
         android:orientation="horizontal"
         android:weightSum="4"
         android:id="@+id/ll_tabs"
+        android:gravity="bottom"
         android:layout_alignParentBottom="true"
         android:background="@color/appColor">
 
@@ -101,8 +102,6 @@
             android:gravity="center_vertical"
             android:textColor="@color/md_white_1000"
             />
-
-
     </LinearLayout>
 
 </RelativeLayout>

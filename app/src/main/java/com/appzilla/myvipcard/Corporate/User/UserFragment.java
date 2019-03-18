@@ -1,19 +1,40 @@
 package com.appzilla.myvipcard.Corporate.User;
 
 
+import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.app.feng.fixtablelayout.FixTableLayout;
+import com.appzilla.myvipcard.Corporate.User.UserBean;
+import com.appzilla.myvipcard.Admin.Coupons.FixTableAdapter;
 import com.appzilla.myvipcard.R;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A simple {@link Fragment} subclass.
  */
 public class UserFragment extends Fragment {
 
+    private View view;
+    private FixTableLayout fixTableLayout;
+    private Context context;
+    private List<UserBean> data = new ArrayList<UserBean>();
+
+    private String couponCode,discount,type,createBy,status,mycouponCode,couponValue,radioFix,radioPercentage,uses;
+    public String[] title = {"Code","Status","Name","Action"};
+
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        this.context=context;
+    }
 
     public UserFragment() {
         // Required empty public constructor
@@ -24,7 +45,35 @@ public class UserFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_user, container, false);
+        view=inflater.inflate(R.layout.fragment_user, container, false);
+
+        fixTableLayout = view.findViewById(R.id.fixTableLayout);
+
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+        data.add(new UserBean("TASTY50","active","Jhon","un-suspended"));
+
+        final UserTableAdapter fixTableAdapter = new UserTableAdapter(title,data);
+        fixTableLayout.setAdapter(fixTableAdapter);
+
+        return view;
     }
 
 }

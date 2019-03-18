@@ -46,7 +46,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         style="@style/BottomNav_MyCard"
-        app:menu="@menu/drawer_view" />
+        app:menu="@menu/drawer_view"
+        app:labelVisibilityMode="labeled"/>
 
 </LinearLayout>
 

@@ -14,6 +14,7 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Admin.AdminActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SignUp.SignUpActivity;
@@ -74,7 +75,11 @@ public class LoginActivity extends AppCompatActivity {
                         if (response.optString("responseCode").equals(String.valueOf(200))){
                             response.optString("responseMessage");
                             Toast.makeText(LoginActivity.this,  response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(LoginActivity.this, BottomNavActivity.class));
+                            startActivity(new Intent(LoginActivity.this, AdminActivity.class));
+
+                            editText_email.setText("");
+                            editText_password.setText("");
+
                         }else if ((response.optString("responseCode")).equals(String.valueOf(0))){
                             response.optString("responseMessage");
                             Toast.makeText(LoginActivity.this,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();

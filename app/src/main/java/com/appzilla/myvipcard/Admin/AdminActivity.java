@@ -10,7 +10,6 @@ import com.appzilla.myvipcard.Admin.Coupons.CouponsFragment;
 import com.appzilla.myvipcard.Admin.Partners.PartnersFragment;
 import com.appzilla.myvipcard.Admin.Settings.SettingsFragment;
 import com.appzilla.myvipcard.Admin.membership.MembershipFragment;
-import com.appzilla.myvipcard.Corporate.User.UserFragment;
 import com.appzilla.myvipcard.R;
 
 public class AdminActivity extends AppCompatActivity {
@@ -25,50 +24,50 @@ public class AdminActivity extends AppCompatActivity {
 
         FragmentManager fm=getSupportFragmentManager();
         FragmentTransaction ft=fm.beginTransaction();
-        ft.add(R.id.admin_container,new CouponsFragment());
+        ft.add(R.id.admin_container,new MembershipFragment());
         ft.commit();
 
-//        admin_Membership.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//
-//                FragmentManager fm=getSupportFragmentManager();
-//                FragmentTransaction ft=fm.beginTransaction();
-//                ft.replace(R.id.admin_container,new MembershipFragment());
-//                ft.commit();
-//
-//            }
-//        });
-//        admin_Partner.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//
-//                FragmentManager fm=getSupportFragmentManager();
-//                FragmentTransaction ft=fm.beginTransaction();
-//                ft.replace(R.id.admin_container,new PartnersFragment());
-//                ft.commit();
-//            }
-//        });
-//        admin_Coupon.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                FragmentManager fm=getSupportFragmentManager();
-//                FragmentTransaction ft=fm.beginTransaction();
-//                ft.replace(R.id.admin_container,new CouponsFragment());
-//                ft.commit();
-//
-//            }
-//        });
-//        admin_Setting.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                FragmentManager fm=getSupportFragmentManager();
-//                FragmentTransaction ft=fm.beginTransaction();
-//                ft.replace(R.id.admin_container,new SettingsFragment());
-//                ft.commit();
-//
-//            }
-//        });
+        admin_Membership.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                FragmentManager fm=getSupportFragmentManager();
+                FragmentTransaction ft=fm.beginTransaction();
+                ft.replace(R.id.admin_container,new MembershipFragment());
+                ft.commit();
+
+            }
+        });
+        admin_Partner.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                FragmentManager fm=getSupportFragmentManager();
+                FragmentTransaction ft=fm.beginTransaction();
+                ft.replace(R.id.admin_container,new PartnersFragment());
+                ft.commit();
+            }
+        });
+        admin_Coupon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                FragmentManager fm=getSupportFragmentManager();
+                FragmentTransaction ft=fm.beginTransaction();
+                ft.replace(R.id.admin_container,new CouponsFragment());
+                ft.commit();
+
+            }
+        });
+        admin_Setting.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                FragmentManager fm=getSupportFragmentManager();
+                FragmentTransaction ft=fm.beginTransaction();
+                ft.replace(R.id.admin_container,new SettingsFragment());
+                ft.commit();
+
+            }
+        });
 
     }
 

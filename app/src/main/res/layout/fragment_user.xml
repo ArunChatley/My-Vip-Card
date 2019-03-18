@@ -3,19 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
+    android:padding="10dp"
     tools:context=".Corporate.User.UserFragment">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -45,225 +37,93 @@
             android:textSize="@dimen/app_text_size" />
     </LinearLayout>
 
-
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:background="@drawable/layout_background" />
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:background="@drawable/layout_background" >
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:layout_marginTop="10dp"
-        android:background="@color/appColor">
-
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:orientation="horizontal">
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Code"
-            android:textColor="@color/md_white_1000"
-            android:textSize="@dimen/app_text_size" />
-
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Allowance"/>
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Status"
-            android:textColor="@color/md_white_1000"
-            android:textSize="@dimen/app_text_size" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:text=":25"/></LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Name"
-            android:textColor="@color/md_white_1000"
-            android:textSize="@dimen/app_text_size" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Active"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:text=":20"/></LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Action"
-            android:textColor="@color/md_white_1000"
-            android:textSize="@dimen/app_text_size" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Available"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:text=":5"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Suspended"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:text=":4"/></LinearLayout>
+
 
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
+        <com.app.feng.fixtablelayout.FixTableLayout
+            android:id="@+id/fixTableLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            app:fixtable_divider_color="@color/appColor"
+            app:fixtable_divider_height="1dp"
+            app:fixtable_item_gravity="CENTER"
+            app:fixtable_item_top_bottom_padding="8dp"
+            app:fixtable_item_width="100dp"
+            app:fixtable_show_left_view_shadow="true"
+            app:fixtable_title_color="@color/appColor"/>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" /> <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" /> <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" /> <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="30dp"></LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#757575" />
-    </LinearLayout>
-</ScrollView>
 </LinearLayout>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:padding="10dp"
     tools:context=".Admin.Coupons.CouponsFragment">
@@ -45,94 +45,17 @@
 
     </LinearLayout>
 
-
-    <LinearLayout
-        android:orientation="vertical"
+    <com.app.feng.fixtablelayout.FixTableLayout
+        android:id="@+id/fixTableLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="10dp">
+        android:layout_marginTop="10dp"
+        app:fixtable_divider_color="@color/appColor"
+        app:fixtable_divider_height="1dp"
+        app:fixtable_item_gravity="CENTER"
+        app:fixtable_item_top_bottom_padding="8dp"
+        app:fixtable_item_width="100dp"
+        app:fixtable_show_left_view_shadow="true"
+        app:fixtable_title_color="@color/appColor"/>
 
-        <HorizontalScrollView
-            android:layout_width="match_parent"
-            android:id="@+id/headerScroll"
-            android:layout_height="60dp">
-
-            <LinearLayout android:orientation="horizontal"
-                android:background="@color/appColor"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent">
-
-                <TextView
-                    android:layout_width="100dp"
-                    android:id="@+id/txtName"
-                    android:textStyle="bold"
-                    android:text="Code"
-                    android:textAllCaps="true"
-                    android:gravity="center|start"
-                    android:paddingLeft="10dp"
-                    android:textColor="@android:color/white"
-                    android:layout_height="match_parent"/>
-
-                <TextView
-                    android:layout_width="120dp"
-                    android:id="@+id/txtLogo"
-                    android:textStyle="bold"
-                    android:text="Discount"
-                    android:textAllCaps="true"
-                    android:gravity="center|start"
-                    android:textColor="@android:color/white"
-                    android:layout_height="match_parent"/>
-
-                <TextView
-                    android:layout_width="120dp"
-                    android:id="@+id/txtLocation"
-                    android:textStyle="bold"
-                    android:gravity="center|start"
-                    android:text="Type"
-                    android:textAllCaps="true"
-                    android:textColor="@android:color/white"
-                    android:layout_height="match_parent"/>
-
-                <TextView
-                    android:layout_width="110dp"
-                    android:id="@+id/txtStadiumName"
-                    android:gravity="center|start"
-                    android:textStyle="bold"
-                    android:text="Uses"
-                    android:textAllCaps="true"
-                    android:textColor="@android:color/white"
-                    android:layout_height="match_parent"/>
-
-                <TextView
-                    android:layout_width="120dp"
-                    android:id="@+id/txtLeagueName"
-                    android:textStyle="bold"
-                    android:gravity="center|start"
-                    android:text="Status"
-                    android:textAllCaps="true"
-                    android:textColor="@android:color/white"
-                    android:layout_height="match_parent"/>
-
-                <TextView
-                    android:layout_width="100dp"
-                    android:id="@+id/txtCoachName"
-                    android:gravity="center|start"
-                    android:textStyle="bold"
-                    android:text="Action"
-                    android:textAllCaps="true"
-                    android:textColor="@android:color/white"
-                    android:layout_height="match_parent"/>
-
-            </LinearLayout>
-
-        </HorizontalScrollView>
-
-        <android.support.v7.widget.RecyclerView
-            android:id="@+id/rv_Coupon"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-        </android.support.v7.widget.RecyclerView>
-
-    </LinearLayout>
 </LinearLayout>
