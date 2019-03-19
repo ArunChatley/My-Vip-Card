@@ -10,7 +10,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
@@ -19,8 +18,6 @@ import com.appzilla.myvipcard.Admin.AdminActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SignUp.SignUpActivity;
-import com.google.gson.JsonObject;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
