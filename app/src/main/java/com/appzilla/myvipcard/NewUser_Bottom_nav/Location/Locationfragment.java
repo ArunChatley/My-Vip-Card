@@ -30,7 +30,6 @@ public class Locationfragment extends Fragment {
     private Context context;
     private RecyclerView recylerView_Location;
     private ArrayList<LocationModel> arrayList=new ArrayList<LocationModel>();
-
     private String shop_name,second_text,discount;
 
     @Override
