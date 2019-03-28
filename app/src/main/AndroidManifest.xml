@@ -41,14 +41,7 @@
 
         <activity android:name=".NewUser_Bottom_nav.BottomNavActivity"
             android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
-
-
-        </activity>
-
-        <activity android:name=".Login.LoginActivity"
-            android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
+            android:windowSoftInputMode="adjustPan|stateHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -58,13 +51,21 @@
 
         </activity>
 
+        <activity android:name=".Login.LoginActivity"
+            android:configChanges="keyboardHidden"
+            android:windowSoftInputMode="stateHidden">
+
+
+        </activity>
+
         <activity android:name=".CheckOutPlan.CheckOutActivity"
             android:configChanges="keyboardHidden"
             android:windowSoftInputMode="stateHidden">
 
         </activity>
 
-        <activity android:name=".MainActivity" android:configChanges="keyboardHidden"
+        <activity android:name=".MainActivity"
+            android:configChanges="keyboardHidden"
             android:windowSoftInputMode="stateHidden">
 
         </activity>

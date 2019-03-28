@@ -33,5 +33,12 @@ public class Api {
 
     public static final String UPDATE_WELCOME_MAIL_TEXT="http://itspell.com/vipcard/index.php?apicall=update_welcomeMailText";
 
+    public static final String USER_UPDATE_PLAN="http://itspell.com/vipcard/index.php?apicall=update_selectPlan_api";
+
+    public static final String CHANGE_PASSWORD="http://itspell.com/vipcard/index.php?apicall=change_password";
+
+    public static final String ADD_PURCHASE_HISTORY="http://itspell.com/vipcard/index.php?apicall=add_purchase_history";
+
+    public static final String PURCHASE_HISTORY_LISTING="http://itspell.com/vipcard/index.php?apicall=purchase_history_listing";
 
 }

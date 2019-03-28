@@ -50,11 +50,7 @@ public class Locationfragment extends Fragment {
         // Inflate the layout for this fragment
         recylerView_Location= view.findViewById(R.id.recylerView_Location);
 
-
         myLocation();
-
-
-
 
         return view;
     }
