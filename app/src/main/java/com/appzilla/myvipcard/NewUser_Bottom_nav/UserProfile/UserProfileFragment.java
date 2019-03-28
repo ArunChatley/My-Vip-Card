@@ -1,19 +1,45 @@
 package com.appzilla.myvipcard.NewUser_Bottom_nav.UserProfile;
 
 
+import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
+import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
 
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.R;
+
+import org.json.JSONObject;
 
 /**
  * A simple {@link Fragment} subclass.
  */
 public class UserProfileFragment extends Fragment {
+    private Context context;
+    private View view;
 
+    private EditText up_oPassword,up_nPassword,up_rtPassword;
+    private Button btn_up_add;
+    private String stOpassword,stNpassword,stRtPassword;
+
+    private RecyclerView userProfile_recyclerView;
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        this.context=context;
+    }
 
     public UserProfileFragment() {
         // Required empty public constructor
@@ -24,7 +50,67 @@ public class UserProfileFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_user_profile, container, false);
+       view= inflater.inflate(R.layout.fragment_user_profile, container, false);
+
+       intializeViews();
+
+        btn_up_add.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                stOpassword=up_oPassword.getText().toString();
+                stNpassword=up_nPassword.getText().toString();
+                stRtPassword=up_rtPassword.getText().toString();
+
+//                changePassword();
+
+                up_oPassword.setText("");
+                up_nPassword.setText("");
+                up_rtPassword.setText("");
+
+
+            }
+        });
+
+
+        return view;
+    }
+
+    private void changePassword() {
+
+        AndroidNetworking.post(Api.CHANGE_PASSWORD)
+                .addBodyParameter("access_token","5c87df1ac1e77-1552408346")
+                .addBodyParameter("opwd",stOpassword)
+                .addBodyParameter("npwd",stNpassword)
+                .addBodyParameter("cpwd",stRtPassword)
+                .build()
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        if ((response.opt("responseCode")).equals(String.valueOf(200))){
+
+                            Log.i("response ",""+response.optString("responseMessage"));
+
+                            Toast.makeText(context, ""+response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+                    @Override
+                    public void onError(ANError anError) {
+                        Toast.makeText(context, "Something went wrong", Toast.LENGTH_SHORT).show();
+
+                    }
+                });
+    }
+
+    private void intializeViews() {
+
+        up_oPassword=view.findViewById(R.id.up_oPassword);
+        up_nPassword=view.findViewById(R.id.up_nPassword);
+        up_rtPassword=view.findViewById(R.id.up_rtPassword);
+
+        btn_up_add=view.findViewById(R.id.btn_up_add);
+        userProfile_recyclerView=view.findViewById(R.id.userProfile_recyclerView);
     }
 
 }

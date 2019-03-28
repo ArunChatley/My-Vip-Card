@@ -30,20 +30,149 @@
                 android:padding="8dp"
                 android:weightSum="2">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="100dp"
                     android:layout_marginRight="8dp"
                     android:layout_weight="1"
-                    android:background="@drawable/layout_background" />
+                    android:orientation="vertical"
+                    android:background="@drawable/layout_background" >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Last 30 Days"
+                        android:layout_marginLeft="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginRight="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_2sdp"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="@color/appColor"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saved: £"
+                        android:layout_marginLeft="@dimen/_10sdp"
+                        android:textSize="@dimen/_20ssp"
+                        android:textColor="@color/appColor"/>
 
 
-                <TextView
+                    <TextView
+                        android:id="@+id/saved_mValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="62"
+                        android:layout_marginLeft="@dimen/_1sdp"
+                        android:textSize="@dimen/_20ssp"
+                        android:textColor="@color/appColor"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_2sdp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Discounts"
+                            android:layout_marginLeft="@dimen/_8sdp"
+                            android:textSize="@dimen/_10ssp"
+                            android:textColor="@color/appColor"/>
+                    <TextView
+                        android:id="@+id/saved_mDiscount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="12"
+                        android:layout_marginLeft="@dimen/_4sdp"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="@color/appColor"/>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="100dp"
-                    android:layout_marginLeft="8dp"
+                    android:layout_marginRight="8dp"
                     android:layout_weight="1"
-                    android:background="@drawable/layout_background" />
+                    android:orientation="vertical"
+                    android:background="@drawable/layout_background" >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2019"
+                        android:layout_marginLeft="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginRight="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_2sdp"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="@color/appColor"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Saved: £"
+                            android:layout_marginLeft="@dimen/_10sdp"
+                            android:textSize="@dimen/_20ssp"
+                            android:textColor="@color/appColor"/>
+
+
+                        <TextView
+                            android:id="@+id/saved_yValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="62"
+                            android:layout_marginLeft="@dimen/_1sdp"
+                            android:textSize="@dimen/_20ssp"
+                            android:textColor="@color/appColor"/>
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_2sdp"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:layout_marginLeft="@dimen/_10sdp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Discounts"
+                            android:layout_marginLeft="@dimen/_8sdp"
+                            android:textSize="@dimen/_10ssp"
+                            android:textColor="@color/appColor"/>
+
+                        <TextView
+                            android:id="@+id/saved_yDiscount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="172"
+                            android:textSize="@dimen/_10ssp"
+                            android:textColor="@color/appColor"/>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -69,6 +198,7 @@
                     android:textStyle="bold" />
 
                 <EditText
+                    android:id="@+id/ed_valueProduct"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/app_ed_height"
                     android:layout_marginLeft="10dp"
@@ -76,11 +206,13 @@
                     android:layout_marginRight="10dp"
                     android:background="@drawable/layout_background"
                     android:hint="Value Of Product"
-                    android:padding="8dp"
+                    android:padding="@dimen/_6sdp"
+                    android:inputType="number"
                     android:textColor="@color/md_grey_600"
                     android:textSize="@dimen/app_text_size" />
 
                 <EditText
+                    android:id="@+id/ed_discount"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/app_ed_height"
                     android:layout_marginLeft="10dp"
@@ -88,12 +220,13 @@
                     android:layout_marginRight="10dp"
                     android:background="@drawable/layout_background"
                     android:hint="Discount %"
-                    android:padding="8dp"
+                    android:padding="@dimen/_6sdp"
+                    android:inputType="number"
                     android:textColor="@color/md_grey_600"
                     android:textSize="@dimen/app_text_size" />
 
                 <Button
-                    android:id="@+id/Textview"
+                    android:id="@+id/btn_addTracker"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"

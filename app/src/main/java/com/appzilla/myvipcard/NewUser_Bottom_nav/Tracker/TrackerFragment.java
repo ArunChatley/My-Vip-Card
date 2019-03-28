@@ -1,6 +1,7 @@
 package com.appzilla.myvipcard.NewUser_Bottom_nav.Tracker;
 
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
@@ -10,12 +11,16 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
 
 import org.json.JSONArray;
@@ -33,8 +38,12 @@ public class TrackerFragment extends Fragment {
     private Context context;
     private View view;
     private RecyclerView tracker_recyclerView;
-    private ArrayList<TrackerModel> arrayList=new ArrayList<>();
-    private String create_date;
+    private ArrayList<TrackerModel> arrayList = new ArrayList<>();
+    private String create_date, value_of_product, discount, Monthpvalue, Monthdiscountvalue, yearpValue,
+            yeardiscountvalue,productValue,discountValue;
+    private TextView saved_mValue, saved_mDiscount, saved_yValue, saved_yDiscount;
+    private EditText ed_valueProduct, ed_discount;
+    private Button btn_addTracker;
 
 
     @Override
@@ -56,12 +65,60 @@ public class TrackerFragment extends Fragment {
 
         initializeViews();
 
+
+
         purchaseHistoryListing();
+
+        btn_addTracker.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                productValue= ed_valueProduct.getText().toString();
+                discountValue=ed_discount.getText().toString();
+                addPurchaseHistory();
+                purchaseHistoryListing();
+
+                ed_valueProduct.setText("");
+                ed_discount.setText("");
+
+            }
+        });
 
         return view;
     }
 
+    private void addPurchaseHistory() {
+
+        AndroidNetworking.post(Api.ADD_PURCHASE_HISTORY)
+                .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
+                .addBodyParameter("valueOfProduct",productValue)
+                .addBodyParameter("disount", discountValue)
+                .build()
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        if ((response.optString("responseCode").equals(String.valueOf(200)))){
+                            Toast.makeText(context, ""+response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+
+                        }
+
+                    }
+
+                    @Override
+                    public void onError(ANError anError) {
+                        Toast.makeText(context, "Something went wrong", Toast.LENGTH_SHORT).show();
+
+
+                    }
+                });
+    }
+
     private void purchaseHistoryListing() {
+        final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
 
         AndroidNetworking.post(Api.PURCHASE_HISTORY_LISTING)
                 .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
@@ -70,29 +127,51 @@ public class TrackerFragment extends Fragment {
                     @Override
                     public void onResponse(JSONObject response) {
 
-                        if ((response.optString("responseCode")).equals(String.valueOf(200))){
+                        if ((response.optString("responseCode")).equals(String.valueOf(200))) {
                             try {
-                                JSONArray purchaseHistoryListing=response.getJSONArray("purchaseHistoryListing");
+                                JSONArray purchaseHistoryListing = response.getJSONArray("purchaseHistoryListing");
 
-                                arrayList.add(new TrackerModel("Date","Location","Spent","Save"));
-                                for (int i=0;i<=purchaseHistoryListing.length()-1;i++){
+                                arrayList.add(new TrackerModel("Date", "Spent", "Save"));
+                                for (int i = 0; i <= purchaseHistoryListing.length() - 1; i++) {
 
-                                     create_date=purchaseHistoryListing.getJSONObject(i).optString("create_date");
+                                    create_date = purchaseHistoryListing.getJSONObject(i).optString("create_date");
+                                    value_of_product = purchaseHistoryListing.getJSONObject(i).optString("value_of_product");
+                                    discount = purchaseHistoryListing.getJSONObject(i).optString("discount");
 
-                          tracker_recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
-                          TrackerAdapter trackerAdapter=new TrackerAdapter(context,trackerArrayList());
-                          tracker_recyclerView.setAdapter(trackerAdapter);
+                                    tracker_recyclerView.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
+                                    TrackerAdapter trackerAdapter = new TrackerAdapter(context, trackerArrayList());
+                                    tracker_recyclerView.setAdapter(trackerAdapter);
 
-                                    Log.i("create_date ",""+create_date);
+                                    Log.i("create_date ", "" + create_date);
                                 }
-                                Toast.makeText(context, ""+response.opt("responseMessage"), Toast.LENGTH_SHORT).show();
+                                //////////////////////////////////////////////////////////////////////// ////////////////////////////////////////////////////////////////////////
+                                JSONObject monthValue = response.getJSONObject("monthValue");
+                                Monthpvalue = monthValue.getString("Monthpvalue");
+                                Monthdiscountvalue = monthValue.getString("Monthdiscountvalue");
+                                saved_mValue.setText(Monthpvalue);
+                                saved_mDiscount.setText(Monthdiscountvalue);
+
+                                //////////////////////////////////////////////////////////////////////// ////////////////////////////////////////////////////////////////////////
+
+
+                                JSONObject yearValue = response.getJSONObject("yearValue");
+                                yearpValue = monthValue.getString("Monthpvalue");
+                                yeardiscountvalue = monthValue.getString("Monthdiscountvalue");
+
+                                saved_yValue.setText(yearpValue);
+                                saved_yDiscount.setText(yeardiscountvalue);
+
+                                Toast.makeText(context, "" + response.opt("responseMessage"), Toast.LENGTH_SHORT).show();
 
                             } catch (JSONException e) {
                                 e.printStackTrace();
                                 Toast.makeText(context, "Something went Wrong", Toast.LENGTH_SHORT).show();
                             }
 
-
+                            dialog.dismiss();
+                        } else {
+                            Toast.makeText(context, "Check your internet connection", Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
                         }
 
 
@@ -100,7 +179,8 @@ public class TrackerFragment extends Fragment {
 
                     @Override
                     public void onError(ANError anError) {
-                        Toast.makeText(context, ""+anError.toString(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "" + anError.toString(), Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
 
                     }
                 });
@@ -108,7 +188,7 @@ public class TrackerFragment extends Fragment {
 
     private ArrayList<TrackerModel> trackerArrayList() {
 
-        arrayList.add(new TrackerModel(create_date,"?","?","?"));
+        arrayList.add(new TrackerModel(create_date, value_of_product, discount));
 
 
         return arrayList;
@@ -118,9 +198,16 @@ public class TrackerFragment extends Fragment {
     private void initializeViews() {
 
         tracker_recyclerView = view.findViewById(R.id.tracker_recyclerView);
-        tracker_recyclerView.setNestedScrollingEnabled(false);
-    }
+        //        tracker_recyclerView.setNestedScrollingEnabled(false);
 
+        saved_mValue = view.findViewById(R.id.saved_mValue);
+        saved_mDiscount = view.findViewById(R.id.saved_mDiscount);
+        saved_yValue = view.findViewById(R.id.saved_yValue);
+        saved_yDiscount = view.findViewById(R.id.saved_yDiscount);
+        ed_valueProduct = view.findViewById(R.id.ed_valueProduct);
+        ed_discount = view.findViewById(R.id.ed_discount);
+        btn_addTracker = view.findViewById(R.id.btn_addTracker);
+    }
 
 
 }

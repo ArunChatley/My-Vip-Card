@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
@@ -18,6 +19,7 @@ import com.appzilla.myvipcard.Admin.AdminActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SignUp.SignUpActivity;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -62,7 +64,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void loginCall() {
-        final ProgressDialog dialog = new ProgressDialog(LoginActivity.this,R.style.MyProgressDialog);
+        final ProgressDialog dialog = new ProgressDialog(LoginActivity.this, R.style.MyProgressDialog);
         dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
         dialog.setMessage("Loading ......");
         dialog.show();
@@ -86,11 +88,12 @@ public class LoginActivity extends AppCompatActivity {
                                     startActivity(new Intent(LoginActivity.this, BottomNavActivity.class));
                                     dialog.dismiss();
 
-                                }else if (role.equals("admin")){
-                                    Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-                                    startActivity(new Intent(LoginActivity.this, AdminActivity.class));
-                                    dialog.dismiss();
                                 }
+//                                  else if (role.equals("admin")){
+//                                    Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+////                                    startActivity(new Intent(LoginActivity.this, AdminActivity.class));
+//                                    dialog.dismiss();
+//                                }
                             } catch (JSONException e) {
                                 e.printStackTrace();
                                 Toast.makeText(LoginActivity.this, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();

@@ -42,7 +42,6 @@ public class TrackerAdapter extends RecyclerView.Adapter<TrackerAdapter.TrackerV
     public void onBindViewHolder(@NonNull TrackerViewHolder trackerViewHolder, int i) {
 
         trackerViewHolder.tracker_date.setText(arrayList.get(i).getDate_text());
-        trackerViewHolder.tracker_location.setText(arrayList.get(i).getLocation_text());
         trackerViewHolder.tracker_spent.setText(arrayList.get(i).getSpent_text());
         trackerViewHolder.tracker_saved.setText(arrayList.get(i).getSaved_text());
 
@@ -55,14 +54,13 @@ public class TrackerAdapter extends RecyclerView.Adapter<TrackerAdapter.TrackerV
 
     class TrackerViewHolder extends RecyclerView.ViewHolder {
 
-        TextView tracker_date, tracker_location, tracker_spent, tracker_saved;
+        TextView tracker_date, tracker_spent, tracker_saved;
 
 
         public TrackerViewHolder(@NonNull View itemView) {
             super(itemView);
 
             tracker_date = itemView.findViewById(R.id.tracker_date);
-            tracker_location = itemView.findViewById(R.id.tracker_location);
             tracker_spent = itemView.findViewById(R.id.tracker_spent);
             tracker_saved = itemView.findViewById(R.id.tracker_saved);
         }
