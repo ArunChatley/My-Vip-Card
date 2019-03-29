@@ -111,10 +111,11 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_8sdp"
-            android:layout_marginRight="@dimen/_8sdp"
-            android:layout_marginBottom="@dimen/_8sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_4sdp"
             android:text="VIP Plan"
+            android:padding="@dimen/_2sdp"
             android:textColor="@color/appColor"
             android:textSize="@dimen/_18ssp"
             android:textStyle="bold" />
@@ -122,29 +123,31 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_8sdp"
-            android:layout_marginRight="@dimen/_8sdp"
-            android:layout_marginBottom="@dimen/_8sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_4sdp"
             android:text="@string/text_classic"
+            android:padding="@dimen/_1sdp"
             android:textColor="@color/md_black_1000"
             android:textSize="@dimen/_20ssp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_8sdp"
-            android:layout_marginRight="@dimen/_8sdp"
-            android:layout_marginBottom="@dimen/_8sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_4sdp"
             android:text="@string/classic"
+            android:padding="@dimen/_2sdp"
             android:textColor="@color/md_black_1000"
-            android:textSize="@dimen/_18ssp" />
+            android:textSize="@dimen/_16ssp" />
 
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_8sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:layout_marginRight="@dimen/_8sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginRight="@dimen/_6sdp"
             android:background="@color/appColor"
             android:gravity="center"
             android:padding="@dimen/_8sdp"
@@ -156,9 +159,10 @@
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_8sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:layout_marginRight="@dimen/_8sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_2sdp"
             android:background="@color/appColor"
             android:gravity="center"
             android:padding="@dimen/_8sdp"
@@ -187,6 +191,7 @@
             android:layout_marginRight="@dimen/_8sdp"
             android:layout_marginBottom="@dimen/_8sdp"
             android:text="Payment History"
+            android:padding="@dimen/_2sdp"
             android:textColor="@color/appColor"
             android:textSize="@dimen/_18ssp"
             android:textStyle="bold" />
@@ -200,10 +205,10 @@
                 android:id="@+id/userProfile_recyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/_4sdp"
-                android:layout_marginRight="@dimen/_4sdp"
+                android:layout_marginLeft="@dimen/_6sdp"
+                android:layout_marginRight="@dimen/_6sdp"
                 android:layout_marginBottom="@dimen/_4sdp"
-                android:padding="@dimen/_6sdp"
+                android:padding="@dimen/_2sdp"
                 android:background="@color/md_white_1000">
 
             </android.support.v7.widget.RecyclerView>

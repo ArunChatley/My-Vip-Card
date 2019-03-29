@@ -85,7 +85,7 @@ public class UserProfileFragment extends Fragment {
 
         uPList.add(new UserProfileModel("Date","Amount"));
         for (int i=0;i<=4;i++){
-            uPList.add(new UserProfileModel("2019-03-27","£ 250"));
+            uPList.add(new UserProfileModel("?","?"));
         }
         userProfile_recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
         UserProfileAdapter adapter=new UserProfileAdapter(context,uPList);
