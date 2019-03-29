@@ -1,7 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-</android.support.constraint.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="@dimen/_300sdp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/_4sdp"
+        android:layout_marginRight="@dimen/_4sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal"
+        android:background="@color/md_white_1000"
+        android:weightSum="2">
+
+
+        <TextView
+            android:id="@+id/textUs_Date"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/app_ed_height"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Date"
+            android:textColor="@color/appColor"
+            android:textSize="@dimen/_16ssp" />
+
+
+
+        <TextView
+            android:id="@+id/textUs_amount"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/app_ed_height"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Amount"
+            android:layout_marginLeft="@dimen/_4sdp"
+            android:textColor="@color/appColor"
+            android:textSize="@dimen/_16ssp" />
+
+
+    </LinearLayout>
+
+</LinearLayout>

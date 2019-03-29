@@ -4,6 +4,7 @@ package com.appzilla.myvipcard.NewUser_Bottom_nav.UserProfile;
 import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
+import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -22,6 +23,8 @@ import com.appzilla.myvipcard.R;
 
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+
 /**
  * A simple {@link Fragment} subclass.
  */
@@ -34,6 +37,7 @@ public class UserProfileFragment extends Fragment {
     private String stOpassword,stNpassword,stRtPassword;
 
     private RecyclerView userProfile_recyclerView;
+    private ArrayList<UserProfileModel> uPList=new ArrayList<UserProfileModel>();
 
     @Override
     public void onAttach(Context context) {
@@ -54,6 +58,8 @@ public class UserProfileFragment extends Fragment {
 
        intializeViews();
 
+       userProfilelisting();
+
         btn_up_add.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -73,6 +79,18 @@ public class UserProfileFragment extends Fragment {
 
 
         return view;
+    }
+
+    private void userProfilelisting() {
+
+        uPList.add(new UserProfileModel("Date","Amount"));
+        for (int i=0;i<=4;i++){
+            uPList.add(new UserProfileModel("2019-03-27","£ 250"));
+        }
+        userProfile_recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
+        UserProfileAdapter adapter=new UserProfileAdapter(context,uPList);
+        userProfile_recyclerView.setAdapter(adapter);
+
     }
 
     private void changePassword() {

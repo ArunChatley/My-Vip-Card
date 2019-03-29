@@ -40,7 +40,7 @@ public class TrackerFragment extends Fragment {
     private RecyclerView tracker_recyclerView;
     private ArrayList<TrackerModel> arrayList = new ArrayList<>();
     private String create_date, value_of_product, discount, Monthpvalue, Monthdiscountvalue, yearpValue,
-            yeardiscountvalue,productValue,discountValue;
+            yeardiscountvalue, productValue, discountValue;
     private TextView saved_mValue, saved_mDiscount, saved_yValue, saved_yDiscount;
     private EditText ed_valueProduct, ed_discount;
     private Button btn_addTracker;
@@ -66,17 +66,15 @@ public class TrackerFragment extends Fragment {
         initializeViews();
 
 
-
         purchaseHistoryListing();
 
         btn_addTracker.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-                productValue= ed_valueProduct.getText().toString();
-                discountValue=ed_discount.getText().toString();
+                productValue = ed_valueProduct.getText().toString();
+                discountValue = ed_discount.getText().toString();
                 addPurchaseHistory();
-                purchaseHistoryListing();
 
                 ed_valueProduct.setText("");
                 ed_discount.setText("");
@@ -91,15 +89,15 @@ public class TrackerFragment extends Fragment {
 
         AndroidNetworking.post(Api.ADD_PURCHASE_HISTORY)
                 .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
-                .addBodyParameter("valueOfProduct",productValue)
+                .addBodyParameter("valueOfProduct", productValue)
                 .addBodyParameter("disount", discountValue)
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override
                     public void onResponse(JSONObject response) {
 
-                        if ((response.optString("responseCode").equals(String.valueOf(200)))){
-                            Toast.makeText(context, ""+response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                        if ((response.optString("responseCode").equals(String.valueOf(200)))) {
+                            Toast.makeText(context, "" + response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
 
                         }
 
@@ -144,20 +142,19 @@ public class TrackerFragment extends Fragment {
 
                                     Log.i("create_date ", "" + create_date);
                                 }
-                                //////////////////////////////////////////////////////////////////////// ////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////// ////////////////////////////////////////////////////////////////////////
                                 JSONObject monthValue = response.getJSONObject("monthValue");
                                 Monthpvalue = monthValue.getString("Monthpvalue");
                                 Monthdiscountvalue = monthValue.getString("Monthdiscountvalue");
                                 saved_mValue.setText(Monthpvalue);
                                 saved_mDiscount.setText(Monthdiscountvalue);
 
-                                //////////////////////////////////////////////////////////////////////// ////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////// ////////////////////////////////////////////////////////////////////////
 
 
                                 JSONObject yearValue = response.getJSONObject("yearValue");
-                                yearpValue = monthValue.getString("Monthpvalue");
-                                yeardiscountvalue = monthValue.getString("Monthdiscountvalue");
-
+                                yearpValue = yearValue.getString("Monthpvalue");
+                                yeardiscountvalue = yearValue.getString("Monthdiscountvalue");
                                 saved_yValue.setText(yearpValue);
                                 saved_yDiscount.setText(yeardiscountvalue);
 
@@ -202,8 +199,10 @@ public class TrackerFragment extends Fragment {
 
         saved_mValue = view.findViewById(R.id.saved_mValue);
         saved_mDiscount = view.findViewById(R.id.saved_mDiscount);
+
         saved_yValue = view.findViewById(R.id.saved_yValue);
         saved_yDiscount = view.findViewById(R.id.saved_yDiscount);
+
         ed_valueProduct = view.findViewById(R.id.ed_valueProduct);
         ed_discount = view.findViewById(R.id.ed_discount);
         btn_addTracker = view.findViewById(R.id.btn_addTracker);

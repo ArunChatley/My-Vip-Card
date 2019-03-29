@@ -19,7 +19,6 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -32,8 +31,8 @@
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_marginRight="8dp"
+                    android:layout_height="@dimen/_80sdp"
+                    android:layout_marginRight="@dimen/_6sdp"
                     android:layout_weight="1"
                     android:orientation="vertical"
                     android:background="@drawable/layout_background" >
@@ -59,7 +58,8 @@
                         android:layout_height="wrap_content"
                         android:text="Saved: £"
                         android:layout_marginLeft="@dimen/_10sdp"
-                        android:textSize="@dimen/_20ssp"
+                        android:textSize="@dimen/_16ssp"
+                        android:textStyle="bold"
                         android:textColor="@color/appColor"/>
 
 
@@ -69,7 +69,8 @@
                         android:layout_height="wrap_content"
                         android:text="62"
                         android:layout_marginLeft="@dimen/_1sdp"
-                        android:textSize="@dimen/_20ssp"
+                        android:textSize="@dimen/_16ssp"
+                        android:textStyle="bold"
                         android:textColor="@color/appColor"/>
                     </LinearLayout>
 
@@ -103,8 +104,8 @@
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_marginRight="8dp"
+                    android:layout_height="@dimen/_80sdp"
+                    android:layout_marginRight="@dimen/_6sdp"
                     android:layout_weight="1"
                     android:orientation="vertical"
                     android:background="@drawable/layout_background" >
@@ -130,7 +131,8 @@
                             android:layout_height="wrap_content"
                             android:text="Saved: £"
                             android:layout_marginLeft="@dimen/_10sdp"
-                            android:textSize="@dimen/_20ssp"
+                            android:textSize="@dimen/_16ssp"
+                            android:textStyle="bold"
                             android:textColor="@color/appColor"/>
 
 
@@ -140,7 +142,8 @@
                             android:layout_height="wrap_content"
                             android:text="62"
                             android:layout_marginLeft="@dimen/_1sdp"
-                            android:textSize="@dimen/_20ssp"
+                            android:textSize="@dimen/_16ssp"
+                            android:textStyle="bold"
                             android:textColor="@color/appColor"/>
                     </LinearLayout>
 
@@ -149,9 +152,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:padding="@dimen/_2sdp"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:layout_marginLeft="@dimen/_10sdp">
+                        android:padding="@dimen/_2sdp">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -167,6 +168,7 @@
                             android:layout_height="wrap_content"
                             android:text="172"
                             android:textSize="@dimen/_10ssp"
+                            android:layout_marginLeft="@dimen/_4sdp"
                             android:textColor="@color/appColor"/>
 
 
@@ -267,10 +269,10 @@
 
 
 
-                <HorizontalScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                <!--<HorizontalScrollView-->
+                    <!--android:layout_width="match_parent"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:orientation="horizontal">-->
 
 
                 <android.support.v7.widget.RecyclerView
@@ -283,7 +285,7 @@
                     android:background="@color/md_white_1000">
 
                 </android.support.v7.widget.RecyclerView>
-                </HorizontalScrollView>
+                <!--</HorizontalScrollView>-->
 
 
 
