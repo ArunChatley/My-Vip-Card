@@ -16,8 +16,6 @@ import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
-import com.appzilla.myvipcard.Admin.AdminActivity;
-import com.appzilla.myvipcard.CheckOutPlan.CheckOutActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SelectPlan.SelectPlanActivity;
 import com.google.gson.JsonObject;

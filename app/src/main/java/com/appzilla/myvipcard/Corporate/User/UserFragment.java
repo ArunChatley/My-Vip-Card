@@ -11,8 +11,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.app.feng.fixtablelayout.FixTableLayout;
-import com.appzilla.myvipcard.Corporate.User.UserBean;
-import com.appzilla.myvipcard.Admin.Coupons.FixTableAdapter;
+
+
 import com.appzilla.myvipcard.R;
 
 import java.util.ArrayList;

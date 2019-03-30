@@ -4,22 +4,40 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    tools:context=".Admin.AdminActivity">
+    android:layout_height="fill_parent">
+
+
+    <LinearLayout
+        android:id="@+id/idTvAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="4"
+        android:minHeight="?android:attr/actionBarSize"
+        android:background="@color/appColor"
+        android:orientation="horizontal">
 
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="?android:attr/actionBarSize"
-        android:background="@color/appColor"
+        android:layout_width="0dp"
+        android:layout_weight="3"
+        android:layout_height="match_parent"
         android:text="Corporate"
-        android:id="@+id/idTvAdmin"
         android:gravity="center_vertical"
         android:textSize="@dimen/app_text_size"
         android:textColor="@color/md_white_1000"
-        android:padding="8dp"
-        android:textStyle="italic"/>
+        android:padding="@dimen/_7sdp"
+        android:textStyle="italic|bold"/>
+
+        <ImageButton
+            android:id="@+id/corporate_logOut"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:src="@mipmap/log_out"
+            android:background="@color/appColor"/>
+
+    </LinearLayout>
 
     <FrameLayout
         android:id="@+id/container_corporate"

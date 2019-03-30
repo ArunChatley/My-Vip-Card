@@ -35,7 +35,7 @@ public class UserProfileFragment extends Fragment {
     private EditText up_oPassword,up_nPassword,up_rtPassword;
     private Button btn_up_add;
     private String stOpassword,stNpassword,stRtPassword;
-
+    private TextView text_cancel_account;
     private RecyclerView userProfile_recyclerView;
     private ArrayList<UserProfileModel> uPList=new ArrayList<UserProfileModel>();
 
@@ -128,6 +128,7 @@ public class UserProfileFragment extends Fragment {
         up_rtPassword=view.findViewById(R.id.up_rtPassword);
 
         btn_up_add=view.findViewById(R.id.btn_up_add);
+        text_cancel_account=view.findViewById(R.id.text_cancel_account);
         userProfile_recyclerView=view.findViewById(R.id.userProfile_recyclerView);
     }
 

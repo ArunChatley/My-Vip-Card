@@ -15,7 +15,6 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
-import com.appzilla.myvipcard.Admin.AdminActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SignUp.SignUpActivity;
@@ -71,7 +70,7 @@ public class LoginActivity extends AppCompatActivity {
         AndroidNetworking.post(Api.LOGIN_API)
                 .addBodyParameter("username", stEmail)
                 .addBodyParameter("password", stPassword)
-                .addBodyParameter("deviceType", "dfsdsdfsd")
+                .addBodyParameter("deviceType", "android")
                 .addBodyParameter("deviceToken", "ddddd")
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {

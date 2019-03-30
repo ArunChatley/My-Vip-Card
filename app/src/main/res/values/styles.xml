@@ -12,7 +12,7 @@
     <style name="MyStyle" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="colorPrimary">@color/appColor</item>
         <item name="colorPrimaryDark">@color/appColorDark</item>
-        <item name="colorAccent">@color/md_white_1000</item>
+        <item name="colorAccent">@color/md_grey_900</item>
         <item name="android:textColor">@color/md_black_1000</item>
         <item name="android:itemBackground">@color/appColor</item>
         <item name="android:textColorSecondary">@color/md_white_1000</item>

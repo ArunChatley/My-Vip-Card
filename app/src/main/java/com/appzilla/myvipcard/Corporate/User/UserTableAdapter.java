@@ -3,7 +3,6 @@ package com.appzilla.myvipcard.Corporate.User;
 import android.widget.TextView;
 
 import com.app.feng.fixtablelayout.inter.IDataAdapter;
-import com.appzilla.myvipcard.Admin.Coupons.DataBean;
 
 import java.util.List;
 

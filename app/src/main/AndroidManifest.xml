@@ -12,63 +12,49 @@
         android:supportsRtl="true"
         android:theme="@style/MyStyle"
         android:usesCleartextTraffic="true">
-
-        <activity android:name=".Admin.AdminActivity"
-            android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
-
-
-        </activity>
-
-        <activity android:name=".Corporate.CorporateActivity"
-            android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
-
-        </activity>
-
-        <activity android:name=".SignUp.SignUpActivity"
-            android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
-
-        </activity>
-
-        <activity android:name=".SelectPlan.SelectPlanActivity"
-            android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
-
-
-        </activity>
-
-        <activity android:name=".NewUser_Bottom_nav.BottomNavActivity"
+        <activity android:name=".SplashScreen.SplashScreenActivity"></activity>
+        <!-- <activity android:name=".Admin.AdminActivity" -->
+        <!-- android:configChanges="keyboardHidden" -->
+        <!-- android:windowSoftInputMode="stateHidden"> -->
+        <!-- </activity> -->
+        <activity
+            android:name=".Corporate.CorporateActivity"
             android:configChanges="keyboardHidden"
             android:windowSoftInputMode="adjustPan|stateHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
-
             </intent-filter>
-
         </activity>
 
-        <activity android:name=".Login.LoginActivity"
+        <activity
+            android:name=".SignUp.SignUpActivity"
             android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
-
-
-        </activity>
-
-        <activity android:name=".CheckOutPlan.CheckOutActivity"
-            android:configChanges="keyboardHidden"
-            android:windowSoftInputMode="stateHidden">
-
-        </activity>
-
-        <activity android:name=".MainActivity"
+            android:windowSoftInputMode="stateHidden"></activity>
+        <activity
+            android:name=".SelectPlan.SelectPlanActivity"
             android:configChanges="keyboardHidden"
             android:windowSoftInputMode="stateHidden">
 
         </activity>
+
+        <activity
+            android:name=".NewUser_Bottom_nav.BottomNavActivity"
+            android:configChanges="keyboardHidden"
+            android:windowSoftInputMode="adjustPan|stateHidden"></activity>
+        <activity
+            android:name=".Login.LoginActivity"
+            android:configChanges="keyboardHidden"
+            android:windowSoftInputMode="stateHidden"></activity>
+        <activity
+            android:name=".CheckOutPlan.CheckOutActivity"
+            android:configChanges="keyboardHidden"
+            android:windowSoftInputMode="stateHidden"></activity>
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="keyboardHidden"
+            android:windowSoftInputMode="stateHidden"></activity>
     </application>
 
 </manifest>

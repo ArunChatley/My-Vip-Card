@@ -10,9 +10,15 @@ import android.view.View;
 import android.view.Window;
 import android.widget.Toast;
 
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.CheckOutPlan.CheckOutActivity;
 import com.appzilla.myvipcard.Corporate.CorporateActivity;
 import com.appzilla.myvipcard.R;
+
+import org.json.JSONObject;
 
 
 public class SelectPlanActivity extends AppCompatActivity {
@@ -63,8 +69,36 @@ public class SelectPlanActivity extends AppCompatActivity {
         dialog.findViewById(R.id.btn_proceed).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(SelectPlanActivity.this, CorporateActivity.class));
+
+                areYouSure();
+
+
+
+
             }
         });
     }
+
+    private void areYouSure() {
+
+        AndroidNetworking.post(Api.ARE_YOU_SURE)
+                .addBodyParameter("user_id","1")
+                .build().getAsJSONObject(new JSONObjectRequestListener() {
+            @Override
+            public void onResponse(JSONObject response) {
+
+                if ((response.optString("responseCode")).equals(String.valueOf(200))){
+                    Toast.makeText(context, ""+response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(SelectPlanActivity.this, CorporateActivity.class));
+                }
+            }
+
+            @Override
+            public void onError(ANError anError) {
+                Toast.makeText(context, "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+
 }

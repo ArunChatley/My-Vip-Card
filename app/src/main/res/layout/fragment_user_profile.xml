@@ -214,6 +214,21 @@
             </android.support.v7.widget.RecyclerView>
 
 
+        <TextView
+            android:id="@+id/text_cancel_account"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel Account"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:textSize="@dimen/_18sdp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textColor="@color/appColor"/>
+
+
 </LinearLayout>
     </android.support.v4.widget.NestedScrollView>
 
