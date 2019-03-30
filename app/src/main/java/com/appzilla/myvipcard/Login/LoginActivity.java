@@ -15,6 +15,7 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Corporate.CorporateActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SignUp.SignUpActivity;
@@ -27,6 +28,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText editText_email, editText_password;
     private Button btn_login, btn_sign_up;
     private String stEmail, stPassword;
+    public static  String myToken;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,16 +85,22 @@ public class LoginActivity extends AppCompatActivity {
                                 JSONObject userData = response.getJSONObject("userData");
                                 String role = userData.getString("role");
                                 if (role.equals("user")) {
-                                    Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                                    myToken= userData.optString("access_token");
+
+        Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+
                                     startActivity(new Intent(LoginActivity.this, BottomNavActivity.class));
                                     dialog.dismiss();
 
                                 }
-//                                  else if (role.equals("admin")){
-//                                    Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-////                                    startActivity(new Intent(LoginActivity.this, AdminActivity.class));
-//                                    dialog.dismiss();
-//                                }
+                                  else if (role.equals("corporate")){
+                                      Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+
+                                      startActivity(new Intent(LoginActivity.this, CorporateActivity.class)
+                                              .putExtra("meraToken",myToken));
+
+                                    dialog.dismiss();
+                                }
                             } catch (JSONException e) {
                                 e.printStackTrace();
                                 Toast.makeText(LoginActivity.this, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
@@ -117,6 +125,12 @@ public class LoginActivity extends AppCompatActivity {
                 });
 
     }
+
+    @Override
+    public void onBackPressed() {
+        moveTaskToBack(true);
+    }
+
 
 
 }

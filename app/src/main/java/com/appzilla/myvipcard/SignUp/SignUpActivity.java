@@ -16,6 +16,7 @@ import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SelectPlan.SelectPlanActivity;
 import com.google.gson.JsonObject;
@@ -86,7 +87,7 @@ public class SignUpActivity extends AppCompatActivity {
                         if ((response.optString("responseCode")).equals(String.valueOf(200))) {
                             response.optString("responseMessage");
                             Toast.makeText(SignUpActivity.this,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(SignUpActivity.this, SelectPlanActivity.class));
+                            startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
 
                             editText_name.setText("");
                             editText_email.setText("");

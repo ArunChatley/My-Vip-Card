@@ -20,27 +20,31 @@
         android:textColor="@color/appColor"
         android:textSize="15sp"
         android:layout_marginBottom="10dp"/>
+
     <EditText
+        android:id="@+id/cp_oPassword"
         android:layout_width="280dp"
         android:layout_height="@dimen/app_ed_height"
         android:background="@drawable/layout_background"
         android:padding="5dp"
-        android:hint="@string/email"
+        android:hint="Old Password"
         android:textColor="@color/md_grey_600"
         android:textSize="@dimen/app_text_size" />
 
     <EditText
+        android:id="@+id/cp_nPassword"
         android:layout_width="280dp"
         android:layout_height="@dimen/app_ed_height"
         android:layout_marginTop="10dp"
         android:background="@drawable/layout_background"
         android:padding="5dp"
-        android:hint="@string/change_Password"
+        android:hint="New Password"
         android:textColor="@color/md_grey_600"
         android:textSize="@dimen/app_text_size" />
 
 
     <EditText
+        android:id="@+id/cp_rtPassword"
         android:layout_width="280dp"
         android:layout_height="@dimen/app_ed_height"
         android:layout_marginTop="10dp"
@@ -51,7 +55,7 @@
         android:textSize="@dimen/app_text_size" />
 
     <Button
-        android:id="@+id/Textview"
+        android:id="@+id/btn_cp_save"
         android:layout_width="100dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"

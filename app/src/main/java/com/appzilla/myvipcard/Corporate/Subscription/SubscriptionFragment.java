@@ -19,6 +19,7 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Corporate.CorporateActivity;
 import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
 
@@ -58,6 +59,9 @@ public class SubscriptionFragment extends Fragment {
         view = inflater.inflate(R.layout.fragment_subscription, container, false);
         intializeViews();
 
+
+
+
         corporateSubscriptionDetail();
         
         
@@ -78,9 +82,12 @@ public class SubscriptionFragment extends Fragment {
     }
 
     private void corporateSubscriptionSave() {
-
+        final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
         AndroidNetworking.post(Api.CORPORATE_SUBSCRIPTION_SAVE)
-                .addBodyParameter("access_token","5c87df1ac1e77-1552408346")
+                .addBodyParameter("access_token", LoginActivity.myToken)
                 .addBodyParameter("planId",planId)
                 .addBodyParameter("pricePerMonth",price)
                 .addBodyParameter("postCode",stPostCode)
@@ -97,14 +104,17 @@ public class SubscriptionFragment extends Fragment {
                             ed_subCardNumber.setText("");
                             ed_subExpiryDate.setText("");
                             ed_subCVC.setText("");
+                            dialog.dismiss();
                         }else {
                             Toast.makeText(context, "Fill Correct Information", Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
                         }
                         
                     }
                     @Override
                     public void onError(ANError anError) {
                         Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
 
                     }
                 });
@@ -112,12 +122,12 @@ public class SubscriptionFragment extends Fragment {
     }
 
     private void corporateSubscriptionDetail() {
-        final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
-        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-        dialog.setMessage("Loading ......");
-        dialog.show();
+//        final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
+//        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+//        dialog.setMessage("Loading ......");
+//        dialog.show();
         AndroidNetworking.post(Api.CORPORATE_SUBSCRIPTION_DETAILS)
-                .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
+                .addBodyParameter("access_token", LoginActivity.myToken)
                 .build().getAsJSONObject(new JSONObjectRequestListener() {
             @Override
             public void onResponse(JSONObject response) {
@@ -133,12 +143,12 @@ public class SubscriptionFragment extends Fragment {
                             text_subClassic.setText(planName);
                             text_subcription.setText(planText);
                             text_subPrice.setText(price);
-                            dialog.dismiss();
+//                            dialog.dismiss();
 
                         } catch (Exception e) {
                             e.printStackTrace();
                             Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
-                            dialog.dismiss();
+//                            dialog.dismiss();
                         }
                     } else if (planId.equals(String.valueOf(2))) {
                         try {
@@ -152,12 +162,12 @@ public class SubscriptionFragment extends Fragment {
                             text_premium.setText(planName);
                             text_subPremium.setText(planText);
                             text_subPrice.setText(price);
-                            dialog.dismiss();
+//                            dialog.dismiss();
 
                         } catch (Exception e) {
                             e.printStackTrace();
                             Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
-                            dialog.dismiss();
+//                            dialog.dismiss();
 
                         }
                     }
@@ -168,7 +178,7 @@ public class SubscriptionFragment extends Fragment {
             @Override
             public void onError(ANError anError) {
                 Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
+//                dialog.dismiss();
 
             }
         });

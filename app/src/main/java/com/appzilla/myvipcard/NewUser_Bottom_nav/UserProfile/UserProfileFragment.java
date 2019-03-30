@@ -1,8 +1,10 @@
 package com.appzilla.myvipcard.NewUser_Bottom_nav.UserProfile;
 
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
 import android.support.v4.app.Fragment;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
@@ -19,6 +21,9 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Corporate.User.UserBean;
+import com.appzilla.myvipcard.Corporate.User.UserTableAdapter;
+import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
 
 import org.json.JSONObject;
@@ -67,7 +72,7 @@ public class UserProfileFragment extends Fragment {
                 stNpassword=up_nPassword.getText().toString();
                 stRtPassword=up_rtPassword.getText().toString();
 
-//                changePassword();
+                changePassword();
 
                 up_oPassword.setText("");
                 up_nPassword.setText("");
@@ -77,26 +82,41 @@ public class UserProfileFragment extends Fragment {
             }
         });
 
-
         return view;
     }
 
     private void userProfilelisting() {
 
-        uPList.add(new UserProfileModel("Date","Amount"));
-        for (int i=0;i<=4;i++){
-            uPList.add(new UserProfileModel("?","?"));
-        }
-        userProfile_recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
-        UserProfileAdapter adapter=new UserProfileAdapter(context,uPList);
-        userProfile_recyclerView.setAdapter(adapter);
+        final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
+
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            public void run() {
+                dialog.dismiss();
+
+                uPList.add(new UserProfileModel("Date","Amount"));
+//        for (int i=0;i<=4;i++){
+                uPList.add(new UserProfileModel("2019-01-30","£100"));
+
+//        }
+                userProfile_recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
+                UserProfileAdapter adapter=new UserProfileAdapter(context,uPList);
+                userProfile_recyclerView.setAdapter(adapter);
+
+            }
+        }, 3000);
+
+
 
     }
 
     private void changePassword() {
 
         AndroidNetworking.post(Api.CHANGE_PASSWORD)
-                .addBodyParameter("access_token","5c87df1ac1e77-1552408346")
+                .addBodyParameter("access_token", LoginActivity.myToken)
                 .addBodyParameter("opwd",stOpassword)
                 .addBodyParameter("npwd",stNpassword)
                 .addBodyParameter("cpwd",stRtPassword)

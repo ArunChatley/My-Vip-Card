@@ -6,50 +6,49 @@
     android:background="@drawable/dialog_background"
     android:gravity="center"
     android:layout_gravity="center"
-    android:orientation="vertical"
-    android:padding="@dimen/_20sdp">
+    android:orientation="vertical">
 
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_7sdp"
-            android:layout_marginRight="@dimen/_7sdp"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginRight="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_10sdp"
-            android:text="Log Out Of MyVipCard"
+            android:text="Log Out Of MyVipCard?"
+            android:gravity="center"
             android:textColor="@color/md_white_1000"
             android:textSize="@dimen/heading_text"
-            android:textStyle="bold|italic" />
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="@dimen/_1sdp"
-            android:padding="@dimen/_7sdp"
-            android:layout_marginLeft="@dimen/_7sdp"
-            android:layout_marginRight="@dimen/_7sdp"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginRight="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_7sdp"
             android:background="@color/md_white_1000" />
 
     <Button
         android:id="@+id/dialogBox_logOut"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/_7sdp"
+        android:layout_marginLeft="@dimen/_10sdp"
         android:layout_marginTop="@dimen/_7sdp"
-        android:layout_marginRight="@dimen/_7sdp"
+        android:layout_marginRight="@dimen/_10sdp"
         android:background="@color/md_white_1000"
-        android:padding="@dimen/_10sdp"
+        android:padding="@dimen/_7sdp"
         android:text="Log Out"
         android:textSize="@dimen/_18sdp"
         android:textAllCaps="false"
         android:textColor="@color/appColor"
-        android:textStyle="bold|italic" />
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="@dimen/_1sdp"
-        android:padding="10dp"
-        android:layout_marginLeft="@dimen/_7sdp"
-        android:layout_marginRight="@dimen/_7sdp"
+        android:layout_marginLeft="@dimen/_10sdp"
+        android:layout_marginRight="@dimen/_10sdp"
         android:layout_marginTop="@dimen/_7sdp"
         android:background="@color/md_white_1000" />
 
@@ -59,15 +58,17 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_7sdp"
             android:gravity="center"
-            android:layout_marginLeft="@dimen/_7sdp"
-            android:layout_marginRight="@dimen/_7sdp"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginRight="@dimen/_10sdp"
             android:textSize="@dimen/_20sdp"
-            android:textStyle="bold|italic"
+            android:textStyle="bold"
             android:padding="@dimen/_7sdp"
             android:textAllCaps="false"
-            android:layout_marginBottom="20dp"
             android:text="Cancel"
             android:textColor="@color/md_white_1000" />
+
+
+
     </LinearLayout>
 
 

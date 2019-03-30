@@ -1,6 +1,8 @@
 package com.appzilla.myvipcard.Corporate;
 
 import android.app.Dialog;
+import android.app.ProgressDialog;
+import android.content.Intent;
 import android.support.annotation.NonNull;
 import android.support.design.widget.BottomNavigationView;
 import android.support.design.widget.NavigationView;
@@ -15,19 +17,30 @@ import android.view.View;
 import android.view.Window;
 import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.Corporate.CorporateProfile.CorporateProfileFragment;
 import com.appzilla.myvipcard.Corporate.Subscription.SubscriptionFragment;
 import com.appzilla.myvipcard.Corporate.User.UserFragment;
+import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.MyCardFragment.MyCardFragment;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.UserProfile.UserProfileFragment;
 import com.appzilla.myvipcard.R;
 
+import org.json.JSONObject;
+
 public class CorporateActivity extends AppCompatActivity {
     private Toolbar toolbar;
     private Fragment fragment;
-    private TextView text_cUser,text_cSubscription,text_cProfile;
+    private TextView text_cUser, text_cSubscription, text_cProfile;
     private ImageButton corporate_logOut;
+    private Dialog dialog;
+
+    public static String meraToken;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,27 +49,52 @@ public class CorporateActivity extends AppCompatActivity {
 
         initializeViews();
 
+         Bundle b = getIntent().getExtras();
+         meraToken = b.getString("meraToken");
+
+        // custom dialog log out
+        dialog = new Dialog(CorporateActivity.this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_log_out);
+        dialog.setCancelable(true);
+
         corporate_logOut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
+                dialog.show();
+            }
+        });
+
+        dialog.findViewById(R.id.dialogBox_logOut).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
                 logOut();
+                dialog.dismiss();
+            }
+        });
+
+        dialog.findViewById(R.id.dialogBox_cancel).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
 
             }
         });
 
-        FragmentManager fm=getSupportFragmentManager();
-        FragmentTransaction ft=fm.beginTransaction();
-        ft.add(R.id.container_corporate,new UserFragment());
+        FragmentManager fm = getSupportFragmentManager();
+        FragmentTransaction ft = fm.beginTransaction();
+        ft.add(R.id.container_corporate, new UserFragment());
         ft.commit();
 
         text_cUser.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-                FragmentManager fm=getSupportFragmentManager();
-                FragmentTransaction ft=fm.beginTransaction();
-                ft.replace(R.id.container_corporate,new UserFragment());
+                FragmentManager fm = getSupportFragmentManager();
+                FragmentTransaction ft = fm.beginTransaction();
+                ft.replace(R.id.container_corporate, new UserFragment());
                 ft.commit();
 
             }
@@ -65,18 +103,18 @@ public class CorporateActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                FragmentManager fm=getSupportFragmentManager();
-                FragmentTransaction ft=fm.beginTransaction();
-                ft.replace(R.id.container_corporate,new SubscriptionFragment());
+                FragmentManager fm = getSupportFragmentManager();
+                FragmentTransaction ft = fm.beginTransaction();
+                ft.replace(R.id.container_corporate, new SubscriptionFragment());
                 ft.commit();
             }
         });
         text_cProfile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                FragmentManager fm=getSupportFragmentManager();
-                FragmentTransaction ft=fm.beginTransaction();
-                ft.replace(R.id.container_corporate,new CorporateProfileFragment());
+                FragmentManager fm = getSupportFragmentManager();
+                FragmentTransaction ft = fm.beginTransaction();
+                ft.replace(R.id.container_corporate, new CorporateProfileFragment());
                 ft.commit();
 
             }
@@ -85,20 +123,44 @@ public class CorporateActivity extends AppCompatActivity {
     }
 
     private void logOut() {
-
-        // custom dialog log out
-        final Dialog dialog = new Dialog(CorporateActivity.this);
-        dialog.setContentView(R.layout.dialog_log_out);
-        dialog.setCancelable(true);
+        final ProgressDialog dialog = new ProgressDialog(this, R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
         dialog.show();
+
+        AndroidNetworking.post(Api.CORPORATE_SUBSCRIPTION_LOG_OUT)
+                .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
+                .build().getAsJSONObject(new JSONObjectRequestListener() {
+            @Override
+            public void onResponse(JSONObject response) {
+                if ((response.opt("responseCode")).equals(String.valueOf(200))) {
+                    Toast.makeText(CorporateActivity.this, "" + response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(CorporateActivity.this,LoginActivity.class));
+                    dialog.dismiss();
+                }else{
+                    startActivity(new Intent(CorporateActivity.this,LoginActivity.class));
+                    dialog.dismiss();
+
+                }
+            }
+
+            @Override
+            public void onError(ANError anError) {
+                Toast.makeText(CorporateActivity.this, "Something went Wrong", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+
+            }
+        });
+
+
     }
 
     private void initializeViews() {
 
-        text_cUser=findViewById(R.id.text_cUser);
-        text_cSubscription=findViewById(R.id.text_cSubscription);
-        text_cProfile=findViewById(R.id.text_cProfile);
-        corporate_logOut=findViewById(R.id.corporate_logOut);
+        text_cUser = findViewById(R.id.text_cUser);
+        text_cSubscription = findViewById(R.id.text_cSubscription);
+        text_cProfile = findViewById(R.id.text_cProfile);
+        corporate_logOut = findViewById(R.id.corporate_logOut);
 
     }
 
@@ -109,4 +171,10 @@ public class CorporateActivity extends AppCompatActivity {
         transaction.disallowAddToBackStack();
         transaction.commit();
     }
+
+    @Override
+    public void onBackPressed() {
+        moveTaskToBack(true);
+    }
+
 }

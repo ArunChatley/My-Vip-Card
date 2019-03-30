@@ -88,7 +88,7 @@ public class TrackerFragment extends Fragment {
     private void addPurchaseHistory() {
 
         AndroidNetworking.post(Api.ADD_PURCHASE_HISTORY)
-                .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
+                .addBodyParameter("access_token",LoginActivity.myToken)
                 .addBodyParameter("valueOfProduct", productValue)
                 .addBodyParameter("disount", discountValue)
                 .build()
@@ -119,7 +119,7 @@ public class TrackerFragment extends Fragment {
         dialog.show();
 
         AndroidNetworking.post(Api.PURCHASE_HISTORY_LISTING)
-                .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
+                .addBodyParameter("access_token", LoginActivity.myToken)
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override
@@ -144,8 +144,8 @@ public class TrackerFragment extends Fragment {
                                 }
 //////////////////////////////////////////////////////////////////////// ////////////////////////////////////////////////////////////////////////
                                 JSONObject monthValue = response.getJSONObject("monthValue");
-                                Monthpvalue = monthValue.getString("Monthpvalue");
-                                Monthdiscountvalue = monthValue.getString("Monthdiscountvalue");
+                                Monthpvalue = monthValue.getString("Monthdiscountvalue");
+                                Monthdiscountvalue = monthValue.getString("countVal");
                                 saved_mValue.setText(Monthpvalue);
                                 saved_mDiscount.setText(Monthdiscountvalue);
 
@@ -153,8 +153,8 @@ public class TrackerFragment extends Fragment {
 
 
                                 JSONObject yearValue = response.getJSONObject("yearValue");
-                                yearpValue = yearValue.getString("Monthpvalue");
-                                yeardiscountvalue = yearValue.getString("Monthdiscountvalue");
+                                yearpValue = yearValue.getString("Monthdiscountvalue");
+                                yeardiscountvalue = yearValue.getString("countVal");
                                 saved_yValue.setText(yearpValue);
                                 saved_yDiscount.setText(yeardiscountvalue);
 

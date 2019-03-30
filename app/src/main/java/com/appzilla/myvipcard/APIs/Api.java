@@ -35,4 +35,12 @@ public class Api {
 
     public static final String CORPORATE_SUBSCRIPTION_SAVE="http://itspell.com/vipcard/index.php?apicall=partner_subscription_api";
 
+    public static final String CORPORATE_SUBSCRIPTION_LOG_OUT="http://itspell.com/vipcard/index.php?apicall=logout_users_api";
+
+    public static final String USER_APPLY_COUPON="http://itspell.com/vipcard/index.php?apicall=apply_coupon_functionality";
+////////////////////
+    public static final String CORPORATE_USER_LISTING="http://itspell.com/vipcard/index.php?apicall=corporate_userListing";
+///////////////////////////
+
+    public static final String CORPORATE_LOCATION_LISTING="http://itspell.com/vipcard/index.php?apicall=fetch_corporate_listing";
 }
