@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">MyVipCard</string>
 
+
     <string name="radio_terms">I accept the terms of service</string>
     <string name="radio_privacy_policy">I accept the privacy policy</string>
     <string name="username_email">Username / E-mail</string>

@@ -22,6 +22,7 @@ import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -40,10 +41,11 @@ public class TrackerFragment extends Fragment {
     private RecyclerView tracker_recyclerView;
     private ArrayList<TrackerModel> arrayList = new ArrayList<>();
     private String create_date, value_of_product, discount, Monthpvalue, Monthdiscountvalue, yearpValue,
-            yeardiscountvalue, productValue, discountValue;
+            yeardiscountvalue, productValue, discountValue,myAccessToken;
     private TextView saved_mValue, saved_mDiscount, saved_yValue, saved_yDiscount;
     private EditText ed_valueProduct, ed_discount;
     private Button btn_addTracker;
+
 
 
     @Override
@@ -64,6 +66,8 @@ public class TrackerFragment extends Fragment {
         view = inflater.inflate(R.layout.fragment_tracker, container, false);
 
         initializeViews();
+
+        myAccessToken= ShredPref.readSharedToken(context,"accessToken",null);
 
 
         purchaseHistoryListing();
@@ -88,7 +92,7 @@ public class TrackerFragment extends Fragment {
     private void addPurchaseHistory() {
 
         AndroidNetworking.post(Api.ADD_PURCHASE_HISTORY)
-                .addBodyParameter("access_token",LoginActivity.myToken)
+                .addBodyParameter("access_token",myAccessToken)
                 .addBodyParameter("valueOfProduct", productValue)
                 .addBodyParameter("disount", discountValue)
                 .build()
@@ -119,7 +123,7 @@ public class TrackerFragment extends Fragment {
         dialog.show();
 
         AndroidNetworking.post(Api.PURCHASE_HISTORY_LISTING)
-                .addBodyParameter("access_token", LoginActivity.myToken)
+                .addBodyParameter("access_token", myAccessToken)
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override

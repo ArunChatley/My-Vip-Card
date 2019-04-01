@@ -3,6 +3,7 @@ package com.appzilla.myvipcard.Corporate;
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.support.annotation.NonNull;
 import android.support.design.widget.BottomNavigationView;
 import android.support.design.widget.NavigationView;
@@ -30,17 +31,21 @@ import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.MyCardFragment.MyCardFragment;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.UserProfile.UserProfileFragment;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
+import com.appzilla.myvipcard.SharedPrefClass.TypePref;
 
 import org.json.JSONObject;
 
 public class CorporateActivity extends AppCompatActivity {
+
     private Toolbar toolbar;
     private Fragment fragment;
     private TextView text_cUser, text_cSubscription, text_cProfile;
     private ImageButton corporate_logOut;
-    private Dialog dialog;
 
-    public static String meraToken;
+    private Dialog dialog;
+    private String myAccessToken;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,8 +54,6 @@ public class CorporateActivity extends AppCompatActivity {
 
         initializeViews();
 
-         Bundle b = getIntent().getExtras();
-         meraToken = b.getString("meraToken");
 
         // custom dialog log out
         dialog = new Dialog(CorporateActivity.this);
@@ -70,6 +73,7 @@ public class CorporateActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
+                myAccessToken= ShredPref.readSharedToken(CorporateActivity.this,"accessToken",null);
                 logOut();
                 dialog.dismiss();
             }
@@ -129,18 +133,17 @@ public class CorporateActivity extends AppCompatActivity {
         dialog.show();
 
         AndroidNetworking.post(Api.CORPORATE_SUBSCRIPTION_LOG_OUT)
-                .addBodyParameter("access_token", "5c87df1ac1e77-1552408346")
+                .addBodyParameter("access_token",myAccessToken)
                 .build().getAsJSONObject(new JSONObjectRequestListener() {
             @Override
             public void onResponse(JSONObject response) {
                 if ((response.opt("responseCode")).equals(String.valueOf(200))) {
-                    Toast.makeText(CorporateActivity.this, "" + response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-                    startActivity(new Intent(CorporateActivity.this,LoginActivity.class));
-                    dialog.dismiss();
-                }else{
-                    startActivity(new Intent(CorporateActivity.this,LoginActivity.class));
-                    dialog.dismiss();
 
+                    TypePref.clearSharedToken(CorporateActivity.this,"role",null);
+                    ShredPref.clearSharedToken(CorporateActivity.this,"accessToken",null);
+                    Toast.makeText(CorporateActivity.this, "" + response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(CorporateActivity.this, LoginActivity.class));
+                    dialog.dismiss();
                 }
             }
 

@@ -15,7 +15,19 @@
         android:background="?attr/colorPrimary"
         android:theme="@style/MyStyle"
        app:subtitleTextColor="@color/appColor"
-        app:titleTextColor="@color/md_white_1000"/>
+        app:titleTextColor="@color/md_white_1000">
+
+        <ImageButton
+            android:id="@+id/toolbar_logOut"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/log_out"
+            android:layout_gravity="end"
+            android:layout_marginRight="@dimen/_8sdp"
+            android:background="@color/appColor"
+            />
+
+    </android.support.v7.widget.Toolbar>
 
 
     <!--<FrameLayout-->

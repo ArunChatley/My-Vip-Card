@@ -17,8 +17,11 @@ import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.CheckOutPlan.CheckOutActivity;
 import com.appzilla.myvipcard.Corporate.CorporateActivity;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.TypePref;
 
 import org.json.JSONObject;
+
+import java.lang.reflect.Type;
 
 
 public class SelectPlanActivity extends AppCompatActivity {
@@ -70,9 +73,9 @@ public class SelectPlanActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
+                TypePref.clearSharedToken(SelectPlanActivity.this,"role",null);
+
                 areYouSure();
-
-
 
 
             }
@@ -89,6 +92,7 @@ public class SelectPlanActivity extends AppCompatActivity {
 
                 if ((response.optString("responseCode")).equals(String.valueOf(200))){
                     Toast.makeText(context, ""+response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                    TypePref.savedSharedToken(SelectPlanActivity.this,"role","corporate");
                     startActivity(new Intent(SelectPlanActivity.this, CorporateActivity.class));
                 }
             }

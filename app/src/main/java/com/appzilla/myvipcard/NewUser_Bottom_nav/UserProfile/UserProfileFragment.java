@@ -25,6 +25,7 @@ import com.appzilla.myvipcard.Corporate.User.UserBean;
 import com.appzilla.myvipcard.Corporate.User.UserTableAdapter;
 import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
 
 import org.json.JSONObject;
 
@@ -39,7 +40,7 @@ public class UserProfileFragment extends Fragment {
 
     private EditText up_oPassword,up_nPassword,up_rtPassword;
     private Button btn_up_add;
-    private String stOpassword,stNpassword,stRtPassword;
+    private String stOpassword,stNpassword,stRtPassword,myAccessToken;
     private TextView text_cancel_account;
     private RecyclerView userProfile_recyclerView;
     private ArrayList<UserProfileModel> uPList=new ArrayList<UserProfileModel>();
@@ -62,6 +63,7 @@ public class UserProfileFragment extends Fragment {
        view= inflater.inflate(R.layout.fragment_user_profile, container, false);
 
        intializeViews();
+       myAccessToken= ShredPref.readSharedToken(context,"accessToken",null);
 
        userProfilelisting();
 
@@ -116,7 +118,7 @@ public class UserProfileFragment extends Fragment {
     private void changePassword() {
 
         AndroidNetworking.post(Api.CHANGE_PASSWORD)
-                .addBodyParameter("access_token", LoginActivity.myToken)
+                .addBodyParameter("access_token", myAccessToken)
                 .addBodyParameter("opwd",stOpassword)
                 .addBodyParameter("npwd",stNpassword)
                 .addBodyParameter("cpwd",stRtPassword)

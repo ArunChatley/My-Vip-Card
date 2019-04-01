@@ -1,7 +1,9 @@
 package com.appzilla.myvipcard.Corporate.CorporateProfile;
 
 
+import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
 import android.support.v7.widget.RecyclerView;
@@ -20,6 +22,7 @@ import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.UserProfile.UserProfileModel;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
 
 import org.json.JSONObject;
 
@@ -32,9 +35,9 @@ public class CorporateProfileFragment extends Fragment {
     private Context context;
     private View view;
     private EditText cp_oPassword,cp_nPassword,cp_rtPassword;
-
     private String stOpassword,stNpassword,stRtPassword;
     private Button btn_cp_save;
+    private String myAccessToken;
 
 
 
@@ -54,8 +57,8 @@ public class CorporateProfileFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         view=inflater.inflate(R.layout.fragment_corporate_profile, container, false);
-
         intializeViews();
+        myAccessToken=ShredPref.readSharedToken(context,"accessToken",null);
 
         btn_cp_save.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -86,9 +89,14 @@ public class CorporateProfileFragment extends Fragment {
     }
 
     private void changePassword() {
+        final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
+
 
         AndroidNetworking.post(Api.CHANGE_PASSWORD)
-                .addBodyParameter("access_token", LoginActivity.myToken)
+                .addBodyParameter("access_token", myAccessToken)
                 .addBodyParameter("opwd",stOpassword)
                 .addBodyParameter("npwd",stNpassword)
                 .addBodyParameter("cpwd",stRtPassword)
@@ -100,16 +108,18 @@ public class CorporateProfileFragment extends Fragment {
                         if ((response.opt("responseCode")).equals(String.valueOf(200))){
 
                             Log.i("response ",""+response.optString("responseMessage"));
-
+                            dialog.dismiss();
                             Toast.makeText(context, ""+response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
                         }
                         else {
-                            Toast.makeText(context, "Password incorrect", Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
+                            Toast.makeText(context, "Old Password is incorrect", Toast.LENGTH_SHORT).show();
                         }
                     }
 
                     @Override
                     public void onError(ANError anError) {
+                        dialog.dismiss();
                         Toast.makeText(context, "Something went wrong", Toast.LENGTH_SHORT).show();
 
                     }

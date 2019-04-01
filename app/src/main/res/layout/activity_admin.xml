@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    tools:context=".Admin.AdminActivity">
+
+
+
+    <LinearLayout
+        android:id="@+id/idTvAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="4"
+        android:minHeight="?android:attr/actionBarSize"
+        android:background="@color/appColor"
+        android:orientation="horizontal">
+
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="3"
+            android:layout_height="match_parent"
+            android:text="Admin"
+            android:gravity="center_vertical"
+            android:textSize="@dimen/app_text_size"
+            android:textColor="@color/md_white_1000"
+            android:padding="@dimen/_7sdp"
+            android:textStyle="italic|bold"/>
+
+        <ImageButton
+            android:id="@+id/admin_logOut"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:src="@mipmap/log_out"
+            android:background="@color/appColor"/>
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/admin_container"
+        android:layout_below="@id/idTvAdmin"
+        android:layout_width="fill_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/ll_tabs"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="4"
+        android:id="@+id/ll_tabs"
+        android:gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:background="@color/appColor">
+
+        <TextView
+            android:id="@+id/admin_Membership"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="52dp"
+            android:text="Memberships"
+            android:textAlignment="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:maxLines="1"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:textColor="@color/md_white_1000"
+            />
+
+        <TextView
+            android:id="@+id/admin_Partner"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="52dp"
+            android:text="Partners"
+            android:gravity="center_vertical"
+            android:textAlignment="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:maxLines="1"
+            android:textColor="@color/md_white_1000"
+            />
+
+        <TextView
+            android:id="@+id/admin_Coupon"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="52dp"
+            android:text="Coupons"
+            android:gravity="center_vertical"
+            android:textAlignment="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:maxLines="1"
+            android:textColor="@color/md_white_1000"
+            />
+
+        <TextView
+            android:id="@+id/admin_Setting"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="52dp"
+            android:text="Settings"
+            android:textAlignment="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:maxLines="1"
+            android:gravity="center_vertical"
+            android:textColor="@color/md_white_1000"
+            />
+    </LinearLayout>
+
+</RelativeLayout>

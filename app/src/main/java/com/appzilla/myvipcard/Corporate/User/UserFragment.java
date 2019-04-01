@@ -3,6 +3,7 @@ package com.appzilla.myvipcard.Corporate.User;
 
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.support.v4.app.Fragment;
@@ -22,6 +23,7 @@ import com.app.feng.fixtablelayout.FixTableLayout;
 import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -40,10 +42,10 @@ public class UserFragment extends Fragment {
     private List<UserBean> data = new ArrayList<UserBean>();
     private TextView text_allowance, text_active, text_available, text_suspeneded;
 
-
+    private String myAccessToken;
     private String couponCode, discount, type, createBy, status, mycouponCode,
             couponValue, radioFix, radioPercentage, uses, allowlnce, active, available, suspended;
-    ;
+
     public String[] title = {"Code", "Status", "Name", "Action"};
 
 
@@ -66,6 +68,7 @@ public class UserFragment extends Fragment {
 
         intializeViews();
 
+        myAccessToken= ShredPref.readSharedToken(context,"accessToken",null);
 
 //        corporateUserListing();
 
@@ -107,7 +110,7 @@ public class UserFragment extends Fragment {
     private void corporateUserListing() {
 
         AndroidNetworking.post(Api.CORPORATE_USER_LISTING)
-                .addBodyParameter("access_token", LoginActivity.myToken)
+                .addBodyParameter("access_token", myAccessToken)
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override

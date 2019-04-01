@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="10dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Coupon Add/Edit"
+        android:textSize="18sp"
+        android:textColor="@color/colorPrimaryDark"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Details"
+        android:layout_marginTop="10dp"
+        android:textSize="15sp"
+        android:textColor="@color/colorPrimaryDark"/>
+
+
+    <EditText
+        android:id="@+id/dialog_couponCode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Coupon Code"
+        android:padding="10dp"
+        android:textSize="15sp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/ed_background"
+        />
+
+    <EditText
+        android:id="@+id/dialog_couponValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Value"
+        android:textSize="15sp"
+        android:padding="10dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/ed_background"
+        />
+
+    <RadioGroup
+        android:id="@+id/radioGrp"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="10dp"
+
+        >
+        <RadioButton
+            android:id="@+id/radioP"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:layout_weight="1"
+            android:textSize="15sp"
+            android:buttonTint="@color/appColor"
+            android:textColor="@color/md_grey_600"
+            android:text="Percentage"
+            />
+        <RadioButton
+            android:id="@+id/radioF"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:layout_weight="1"
+            android:textSize="15sp"
+            android:buttonTint="@color/appColor"
+            android:textColor="@color/md_grey_600"
+            android:text="Fixed"
+            />
+    </RadioGroup>
+
+    <EditText android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Max Uses"
+        android:padding="10dp"
+        android:textSize="15sp"
+        android:inputType="number"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/ed_background"
+        />
+
+    <Button
+        android:id="@+id/dialog_couponSave"
+        android:layout_width="180dp"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimaryDark"
+        android:textColor="@color/md_white_1000"
+        android:text="Save"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:textSize="@dimen/app_text_size"
+        android:layout_marginTop="10dp"
+        android:padding="10dp"
+        />
+
+</LinearLayout>

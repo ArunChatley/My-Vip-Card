@@ -1,7 +1,9 @@
 package com.appzilla.myvipcard.Login;
 
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatDelegate;
@@ -15,9 +17,12 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Admin.AdminActivity;
 import com.appzilla.myvipcard.Corporate.CorporateActivity;
 import com.appzilla.myvipcard.NewUser_Bottom_nav.BottomNavActivity;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
+import com.appzilla.myvipcard.SharedPrefClass.TypePref;
 import com.appzilla.myvipcard.SignUp.SignUpActivity;
 
 import org.json.JSONException;
@@ -27,13 +32,13 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText editText_email, editText_password;
     private Button btn_login, btn_sign_up;
-    private String stEmail, stPassword;
-    public static  String myToken;
+    private String stEmail, stPassword,access_token;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+
 
         initializeViews();
 
@@ -53,8 +58,6 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(new Intent(LoginActivity.this, SignUpActivity.class));
             }
         });
-
-
     }
 
     private void initializeViews() {
@@ -84,20 +87,30 @@ public class LoginActivity extends AppCompatActivity {
                             try {
                                 JSONObject userData = response.getJSONObject("userData");
                                 String role = userData.getString("role");
-                                if (role.equals("user")) {
-                                    myToken= userData.optString("access_token");
+                                TypePref.savedSharedToken(LoginActivity.this,"role",role);
 
-        Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                                access_token = userData.getString("access_token");
+
+                                ShredPref.savedSharedToken(LoginActivity.this,"accessToken",access_token);
+
+                                if (role.equals("user")) {
+
+                                    Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
 
                                     startActivity(new Intent(LoginActivity.this, BottomNavActivity.class));
                                     dialog.dismiss();
 
-                                }
-                                  else if (role.equals("corporate")){
-                                      Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                                } else if (role.equals("corporate")) {
+                                    Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
 
-                                      startActivity(new Intent(LoginActivity.this, CorporateActivity.class)
-                                              .putExtra("meraToken",myToken));
+                                    startActivity(new Intent(LoginActivity.this, CorporateActivity.class));
+
+                                    dialog.dismiss();
+                                }
+                                else if (role.equals("admin")) {
+                                    Toast.makeText(LoginActivity.this, response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+
+                                    startActivity(new Intent(LoginActivity.this, AdminActivity.class));
 
                                     dialog.dismiss();
                                 }
@@ -130,7 +143,6 @@ public class LoginActivity extends AppCompatActivity {
     public void onBackPressed() {
         moveTaskToBack(true);
     }
-
 
 
 }

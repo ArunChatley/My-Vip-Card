@@ -19,8 +19,11 @@ import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
 import com.appzilla.myvipcard.SelectPlan.SelectPlanActivity;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
+import com.appzilla.myvipcard.SharedPrefClass.TypePref;
 import com.google.gson.JsonObject;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 public class SignUpActivity extends AppCompatActivity {
@@ -29,7 +32,7 @@ public class SignUpActivity extends AppCompatActivity {
     private TextView editText_name, editText_email, editText_password, editText_confirmPassword;
     private RadioGroup radioGroup;
     private RadioButton radio_terms, radio_privacy_policy;
-    private String user_name,user_email,user_password,user_confirm_password;
+    private String user_name,user_email,user_password,user_confirm_password,access_token;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,8 +89,17 @@ public class SignUpActivity extends AppCompatActivity {
                         Log.i("response",""+response);
                         if ((response.optString("responseCode")).equals(String.valueOf(200))) {
                             response.optString("responseMessage");
+                            try {
+                               JSONObject userData= response.getJSONObject("userData");
+                                access_token=   userData.optString("access_token");
+
+                                TypePref.savedSharedToken(SignUpActivity.this,"role","user");
+                                ShredPref.savedSharedToken(SignUpActivity.this,"accessToken",access_token);
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
                             Toast.makeText(SignUpActivity.this,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
+                            startActivity(new Intent(SignUpActivity.this, SelectPlanActivity.class));
 
                             editText_name.setText("");
                             editText_email.setText("");

@@ -3,6 +3,7 @@ package com.appzilla.myvipcard.Corporate.Subscription;
 
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
 import android.util.Log;
@@ -22,6 +23,7 @@ import com.appzilla.myvipcard.APIs.Api;
 import com.appzilla.myvipcard.Corporate.CorporateActivity;
 import com.appzilla.myvipcard.Login.LoginActivity;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -39,6 +41,7 @@ public class SubscriptionFragment extends Fragment {
     private EditText ed_subPostCode, ed_subCardNumber, ed_subExpiryDate, ed_subCVC;
     private Button btn_subSave;
     private String stPostCode,stCardNumber,stExpiryDate,stCVC;
+    private String myAccessToken;
 
 
     @Override
@@ -58,13 +61,10 @@ public class SubscriptionFragment extends Fragment {
         // Inflate the layout for this fragment
         view = inflater.inflate(R.layout.fragment_subscription, container, false);
         intializeViews();
-
-
-
+        myAccessToken= ShredPref.readSharedToken(context,"accessToken",null);
 
         corporateSubscriptionDetail();
-        
-        
+
 
         btn_subSave.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -87,7 +87,7 @@ public class SubscriptionFragment extends Fragment {
         dialog.setMessage("Loading ......");
         dialog.show();
         AndroidNetworking.post(Api.CORPORATE_SUBSCRIPTION_SAVE)
-                .addBodyParameter("access_token", LoginActivity.myToken)
+                .addBodyParameter("access_token", myAccessToken)
                 .addBodyParameter("planId",planId)
                 .addBodyParameter("pricePerMonth",price)
                 .addBodyParameter("postCode",stPostCode)
@@ -127,7 +127,7 @@ public class SubscriptionFragment extends Fragment {
 //        dialog.setMessage("Loading ......");
 //        dialog.show();
         AndroidNetworking.post(Api.CORPORATE_SUBSCRIPTION_DETAILS)
-                .addBodyParameter("access_token", LoginActivity.myToken)
+                .addBodyParameter("access_token", myAccessToken)
                 .build().getAsJSONObject(new JSONObjectRequestListener() {
             @Override
             public void onResponse(JSONObject response) {

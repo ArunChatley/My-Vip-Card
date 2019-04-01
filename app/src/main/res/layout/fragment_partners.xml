@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="10dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".Admin.Partners.PartnersFragment">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Partners"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/appColor"/>
+
+    <LinearLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <EditText android:layout_width="200dp"
+            android:layout_height="match_parent"
+            android:hint="Search"
+            android:textColor="@color/md_grey_600"
+            android:textSize="15sp"
+            android:background="@drawable/ed_background"
+            android:padding="10dp"
+            />
+        <Button
+            android:id="@+id/idAddCoupon"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="15sp"
+            android:background="@color/appColor"
+            android:textColor="@color/md_white_1000"
+            android:layout_marginLeft="10dp"
+            android:text="Add Coupons"
+            android:textAllCaps="false"/>
+
+    </LinearLayout>
+
+    <com.app.feng.fixtablelayout.FixTableLayout
+        android:id="@+id/fixTableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="10dp"
+        app:fixtable_divider_color="@color/appColor"
+        app:fixtable_divider_height="1dp"
+        app:fixtable_item_gravity="CENTER"
+        app:fixtable_item_top_bottom_padding="8dp"
+        app:fixtable_item_width="100dp"
+        app:fixtable_show_left_view_shadow="true"
+        app:fixtable_title_color="@color/appColor"/>
+
+</LinearLayout>
