@@ -12,7 +12,9 @@ public class Api {
     public static final String FETCH_COUPON_LISTING="http://itspell.com/vipcard/index.php?apicall=fetch_couponListing";
     public static final String FETCH_USER_DETAILS="http://itspell.com/vipcard/index.php?apicall=fetch_userDetails";
     public static final String FETCH_USER_LISTING="http://itspell.com/vipcard/index.php?apicall=fetch_userListing";
+
     public static final String ADD_VIP_REWARDS="http://itspell.com/vipcard/index.php?apicall=add_vip_rewards";
+
     public static final String ADD_PARTNERS_LOCATION="http://itspell.com/vipcard/index.php?apicall=add_partner_location";
     public static final String ADD_PARTNER_API="http://itspell.com/vipcard/index.php?apicall= add_partner";
     public static final String FETCH_PLAN_API="http://itspell.com/vipcard/index.php?apicall= fetch_planListing";
@@ -42,5 +44,7 @@ public class Api {
     public static final String CORPORATE_USER_LISTING="http://itspell.com/vipcard/index.php?apicall=corporate_userListing";
 ///////////////////////////
 
-    public static final String CORPORATE_LOCATION_LISTING="http://itspell.com/vipcard/index.php?apicall=fetch_corporate_listing";
+    public static final String CORPORATE_LISTING="http://itspell.com/vipcard/index.php?apicall=fetch_corporate_listing";
+
+
 }

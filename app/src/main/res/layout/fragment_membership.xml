@@ -32,6 +32,8 @@
 
     </LinearLayout>
 
+
+
     <com.app.feng.fixtablelayout.FixTableLayout
         android:id="@+id/fixTableLayout"
         android:layout_width="match_parent"

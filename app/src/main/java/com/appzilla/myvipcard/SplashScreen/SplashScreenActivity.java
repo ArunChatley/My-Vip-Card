@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -30,6 +31,8 @@ public class SplashScreenActivity extends AppCompatActivity {
 
         myAccessToken= ShredPref.readSharedToken(SplashScreenActivity.this,"accessToken",null);
         type= TypePref.readSharedToken(SplashScreenActivity.this,"role",null);
+
+        Log.i("Tokennn",""+myAccessToken);
 
         if (myAccessToken!=null && type!=null){
 

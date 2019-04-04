@@ -192,7 +192,9 @@
                 android:textColor="@color/colorPrimaryDark"/>
 
 
-            <EditText android:layout_width="match_parent"
+            <EditText
+                android:id="@+id/admin_rewardsTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Title"
                 android:layout_marginTop="10dp"
@@ -200,7 +202,9 @@
                 android:background="@drawable/ed_background"
                 />
 
-            <EditText android:layout_width="match_parent"
+            <EditText
+                android:id="@+id/admin_rewardUrl"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="URL"
                 android:layout_marginTop="10dp"
@@ -208,7 +212,9 @@
                 android:background="@drawable/ed_background"
                 />
 
-            <EditText android:layout_width="match_parent"
+            <EditText
+                android:id="@+id/admin_rewardDescription"
+                android:layout_width="match_parent"
                 android:height="100dp"
                 android:gravity="start"
                 android:layout_marginTop="10dp"
@@ -258,6 +264,7 @@
 
 
             <Button
+                android:id="@+id/admin_setting_save"
                 android:layout_width="180dp"
                 android:layout_height="wrap_content"
                 android:background="@color/appColor"

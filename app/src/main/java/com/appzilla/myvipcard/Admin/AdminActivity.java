@@ -135,10 +135,10 @@ public class AdminActivity extends AppCompatActivity {
     }
 
     private void logOut() {
-        final ProgressDialog dialog = new ProgressDialog(this, R.style.MyProgressDialog);
-        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-        dialog.setMessage("Loading ......");
-        dialog.show();
+        final ProgressDialog pDialog = new ProgressDialog(this, R.style.MyProgressDialog);
+        pDialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        pDialog.setMessage("Loading ......");
+        pDialog.show();
 
         AndroidNetworking.post(Api.CORPORATE_SUBSCRIPTION_LOG_OUT)
                 .addBodyParameter("access_token",myAccessToken)
@@ -149,16 +149,23 @@ public class AdminActivity extends AppCompatActivity {
 
                     TypePref.clearSharedToken(AdminActivity.this,"role",null);
                     ShredPref.clearSharedToken(AdminActivity.this,"accessToken",null);
+
                     Toast.makeText(AdminActivity.this, "" + response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(AdminActivity.this, LoginActivity.class));
-                    dialog.dismiss();
+                    finish();
+                    pDialog.dismiss();
+                }else if ((response.opt("responseCode")).equals(String.valueOf(0))){
+                    TypePref.clearSharedToken(AdminActivity.this,"role",null);
+                    ShredPref.clearSharedToken(AdminActivity.this,"accessToken",null);
+                    Toast.makeText(AdminActivity.this, ""+response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                    pDialog.dismiss();
                 }
             }
 
             @Override
             public void onError(ANError anError) {
                 Toast.makeText(AdminActivity.this, "Something went Wrong", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
+                pDialog.dismiss();
 
             }
         });

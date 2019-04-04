@@ -16,9 +16,12 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.app.feng.fixtablelayout.FixTableLayout;
+import com.appzilla.myvipcard.APIs.Api;
+import com.appzilla.myvipcard.Admin.AdminActivity;
 import com.appzilla.myvipcard.Admin.Coupons.DataBean;
 import com.appzilla.myvipcard.Admin.Coupons.FixTableAdapter;
 import com.appzilla.myvipcard.R;
+import com.appzilla.myvipcard.SharedPrefClass.ShredPref;
 import com.google.gson.JsonObject;
 
 import org.json.JSONArray;
@@ -34,13 +37,14 @@ import java.util.List;
 public class MembershipFragment extends Fragment {
     private View view;
     private Context context;
-    private String couponCode,discount,type,createBy,status,mycouponCode,couponValue,radioFix,radioPercentage,uses;
+    private String fullName,email,type,renewalDate,status,mycouponCode,
+            couponValue,radioFix,radioPercentage,uses,myStatus,period;
 
-    public String[] title = {"Name","Email","Plan","Renewal","Status","Action"};
+    public String[] title = {"Name","Email","Plan","Period","Renewal","Status","Action"};
 
 
     private FixTableLayout fixTableLayout;
-    private List<DataBean> data = new ArrayList<DataBean>();
+    private List<MemberShipBean> data = new ArrayList<MemberShipBean>();
 
     @Override
     public void onAttach(Context context) {
@@ -59,73 +63,89 @@ public class MembershipFragment extends Fragment {
         // Inflate the layout for this fragment
         view=inflater.inflate(R.layout.fragment_membership, container, false);
         fixTableLayout = view.findViewById(R.id.fixTableLayout);
-        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
-        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-        dialog.setMessage("Loading ......");
-        dialog.show();
 
-        Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
-            public void run() {
-                dialog.dismiss();
-                data.add(new DataBean("Rajesh Yadav","raj@gmail.com","classic","date","active","suspended"));
-                final FixTableAdapter fixTableAdapter = new FixTableAdapter(title,data);
-                fixTableLayout.setAdapter(fixTableAdapter);
-            }
-        }, 3000);
-//        adminCouponList();
+//        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
+//        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+//        dialog.setMessage("Loading ......");
+//        dialog.show();
+
+//        Handler handler = new Handler();
+//        handler.postDelayed(new Runnable() {
+//            public void run() {
+//                dialog.dismiss();
+//                final FixTableAdapter fixTableAdapter = new FixTableAdapter(title,data);
+//                fixTableLayout.setAdapter(fixTableAdapter);
+//            }
+//        }, 3000);
+
+        userDetailListing();
 
         return view;
     }
 
-//    private void adminCouponList() {
-//
-//        AndroidNetworking.post("http://itspell.com/vipcard/index.php?apicall=fetch_userDetails")
-//                .addBodyParameter("access_token","fsdf")
-//                .addBodyParameter("userId","1")
-//                .build()
-//                .getAsJSONObject(new JSONObjectRequestListener() {
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//
-//                        Log.i("response",""+response);
-//                        if (response.optString("responseCode").equals(String.valueOf(200))){
-//                            response.optString("responseMessage");
-//                            try {
-////                                String userData=response.getString("userData");
-////                                JsonObject userData=response.optJSONObject("userData");
-//                                for (int i=0;i<2;i++){
-//
-////                                    couponCode=response.getString("fullName");
-////                                    discount=response.getString("email");
-////                                    type=response.getString("type");
-////                                    uses=response.getString("createBy");
-//
-//                                    data.add(new DataBean("Rajesh Yadav","raj@gmail.com","classic","date","active","suspended"));
-//                                    final FixTableAdapter fixTableAdapter = new FixTableAdapter(title,data);
-//                                    fixTableLayout.setAdapter(fixTableAdapter);
-//
-////                                    Toast.makeText(context, ""+couponCode+" "+discount+" "+type+" "+uses, Toast.LENGTH_SHORT).show();
-//
-////                                    Log.i("Mera Data ",""+couponCode+" "+discount+" "+type+" "+createBy+" "+status);
-//                                }
-//                            } catch (JSONException e) {
-//                                e.printStackTrace();
+    private void userDetailListing() {
+         String myAccessToken;
+        myAccessToken= ShredPref.readSharedToken(context,"accessToken",null);
+        AndroidNetworking.post(Api.FETCH_USER_LISTING)
+                .addBodyParameter("access_token",myAccessToken)
+                .addBodyParameter("userType","user")
+                .build()
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        Log.i("response",""+response);
+                        if (response.optString("responseCode").equals(String.valueOf(200))){
+                            response.optString("responseMessage");
+                            try {
+                               JSONArray userData= response.getJSONArray("userData");
+
+//                                String userData=response.getString("userData");
+//                                JsonObject userData=response.optJSONObject("userData");
+                                for (int i=0;i<=userData.length()-1;i++){
+
+                                    fullName=userData.getJSONObject(i).optString("fullName");
+                                    email=userData.getJSONObject(i).optString("email");
+                                    renewalDate=userData.getJSONObject(i).optString("renewalDate");
+                                    status=userData.getJSONObject(i).optString("status");
+                                    period=userData.getJSONObject(i).optString("period");
+
+                                    if (status.equals(String.valueOf(1))){
+                                         myStatus="Active";
+                                    }else {
+                                        myStatus="Inactive";
+                                    }
+
+
+               data.add(new MemberShipBean(fullName,email,"classic",period,renewalDate,myStatus,"suspended"));
+                                    final MemberShipAdapter fixTableAdapter = new MemberShipAdapter(title,data);
+                                    fixTableLayout.setAdapter(fixTableAdapter);
+
+//                                    Toast.makeText(context, ""+couponCode+" "+discount+" "+type+" "+uses, Toast.LENGTH_SHORT).show();
+
+//                                    Log.i("Mera Data ",""+couponCode+" "+discount+" "+type+" "+createBy+" "+status);
+                                }
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                                Toast.makeText(context, "Something went wrong", Toast.LENGTH_SHORT).show();
+
 //                                Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
-//                            }
-//
-//                        }else if ((response.optString("responseCode")).equals(String.valueOf(0))){
-//                            response.optString("responseMessage");
-//                            Toast.makeText(context,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
-//                        }
-//                    }
-//                    @Override
-//                    public void onError(ANError anError) {
+                            }
+
+                        }else if ((response.optString("responseCode")).equals(String.valueOf(0))){
+                            response.optString("responseMessage");
+
+                            Toast.makeText(context,response.optString("responseMessage"), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                    @Override
+                    public void onError(ANError anError) {
+                        Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
 //                        Log.i("Error "," "+anError);
-//
-//                    }
-//                });
-//
-//    }
+
+                    }
+                });
+
+    }
 
 }

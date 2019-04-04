@@ -42,7 +42,6 @@ public class CorporateActivity extends AppCompatActivity {
     private Fragment fragment;
     private TextView text_cUser, text_cSubscription, text_cProfile;
     private ImageButton corporate_logOut;
-
     private Dialog dialog;
     private String myAccessToken;
 

@@ -32,7 +32,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText editText_email, editText_password;
     private Button btn_login, btn_sign_up;
-    private String stEmail, stPassword,access_token;
+    private String stEmail, stPassword,access_token,role;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,10 +86,11 @@ public class LoginActivity extends AppCompatActivity {
 
                             try {
                                 JSONObject userData = response.getJSONObject("userData");
-                                String role = userData.getString("role");
+                                 role = userData.getString("role");
+                                access_token = userData.getString("access_token");
+
                                 TypePref.savedSharedToken(LoginActivity.this,"role",role);
 
-                                access_token = userData.getString("access_token");
 
                                 ShredPref.savedSharedToken(LoginActivity.this,"accessToken",access_token);
 
