@@ -78,7 +78,7 @@ public class CouponsFragment extends Fragment {
         adminCouponList();
 
         // custom dialog are_you_sure
-        final Dialog dialog = new Dialog(context,android.R.style.Theme_Light);
+        final Dialog dialog= new Dialog(context,android.R.style.Theme_Light);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_add_coupon);
         dialog.setCancelable(true);
@@ -105,6 +105,7 @@ public class CouponsFragment extends Fragment {
                radioFix=radioF.getText().toString();
 
                 couponAdd();
+                dialog.dismiss();
 
             }
         });
